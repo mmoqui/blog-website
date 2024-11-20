@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Immutabilité on points de vue d&#39;un codeur</title>
+    <link>http://localhost:1313/tags/immutabilit%C3%A9/</link>
+    <description>Recent content in Immutabilité on points de vue d&#39;un codeur</description>
+    <generator>Hugo</generator>
+    <language>fr-FR</language>
+    <lastBuildDate>Sat, 11 Mar 2017 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/immutabilit%C3%A9/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Exemple d&#39;immutabilité en Java</title>
+      <link>http://localhost:1313/post/immutabilite_java/</link>
+      <pubDate>Sat, 11 Mar 2017 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/immutabilite_java/</guid>
+      <description>Dans un billet précédent sur l&amp;rsquo;égalité d&amp;rsquo;identité et celle de valeurs, je vous ai parlé d&amp;rsquo;objets immutables pour lesquels l&amp;rsquo;égalité de valeur et l&amp;rsquo;égalité d&amp;rsquo;identité se confondent. J&amp;rsquo;ai souvent vu dans divers blogues sur l&amp;rsquo;immutabilité en Java l&amp;rsquo;utilisation du mot clé &lt;code&gt;final&lt;/code&gt;. J&amp;rsquo;ai toujours trouvé son usage pour réaliser l&amp;rsquo;immutabilité comme absurde et surtout par trop contraignant. Pour moi, il ne sert à rien de qualifier les propriétés des objets comme des constantes étant donné que celles-ci doivent être encapsulées selon les principes de la programmation orienté objet. Non, l&amp;rsquo;immutabilité des objets devrait au contraire se faire au niveau du comportement et surtout des mutateurs de ces objets.</description>
+    </item>
+  </channel>
+</rss>

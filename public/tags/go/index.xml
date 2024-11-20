@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Go on points de vue d&#39;un codeur</title>
+    <link>http://localhost:1313/tags/go/</link>
+    <description>Recent content in Go on points de vue d&#39;un codeur</description>
+    <generator>Hugo</generator>
+    <language>fr-FR</language>
+    <lastBuildDate>Thu, 22 Nov 2012 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/go/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Un benchmark sur le tri rapide dans 5 langages</title>
+      <link>http://localhost:1313/post/benchmark_dans_5_langages/</link>
+      <pubDate>Thu, 22 Nov 2012 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/benchmark_dans_5_langages/</guid>
+      <description>L&amp;rsquo;article de James Roper sur les performances de Scala et de Java via l&amp;rsquo;exemple du tri rapide m&amp;rsquo;a donnée l&amp;rsquo;idée, juste pour amusement, de réaliser le même benchmark mais avec 5 langages différents : C, Go, Java, Scala et Haskell ; on y retrouve donc ici à la fois des langages à orientation impérative et d&amp;rsquo;autres à orientation fonctionnelle.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fr" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Un benchmark sur le tri rapide dans 5 langages - points de vue d&#39;un codeur</title>
+<meta name="description" content="Un benchmark de tri rapide avec C, Go, Java et Scala">
+
+<meta name="author" content="Miguel Moquillon"><script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "points de vue d\u0027un codeur",
+    
+    "url": "http:\/\/localhost:1313\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "http:\/\/localhost:1313\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "http:\/\/localhost:1313\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "http:\/\/localhost:1313\/post\/benchmark_dans_5_langages\/",
+          "name": "Un benchmark sur le tri rapide dans 5 langages"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : "map[name:Miguel Moquillon]"
+  },
+  "headline": "Un benchmark sur le tri rapide dans 5 langages",
+  "description" : "Un benchmark de tri rapide avec C, Go, Java et Scala",
+  "inLanguage" : "fr",
+  "wordCount":  1950 ,
+  "datePublished" : "2012-11-22T00:00:00",
+  "dateModified" : "2012-11-22T00:00:00",
+  "image" : "http:\/\/localhost:1313\/",
+  "keywords" : [ "langages, C, Go, Haskell, Java, Scala" ],
+  "mainEntityOfPage" : "http:\/\/localhost:1313\/post\/benchmark_dans_5_langages\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "http:\/\/localhost:1313\/",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "http:\/\/localhost:1313\/",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+<meta property="og:title" content="Un benchmark sur le tri rapide dans 5 langages" />
+<meta property="og:description" content="Un benchmark de tri rapide avec C, Go, Java et Scala">
+<meta property="og:image" content="http://localhost:1313/img/post/Coding.jpg" />
+<meta property="og:url" content="http://localhost:1313/post/benchmark_dans_5_langages/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="points de vue d&#39;un codeur" />
+<link rel="apple-touch-icon" sizes="180x180" href=" http://localhost:1313/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon/favicon-16x16.png">
+
+
+<meta name="generator" content="Hugo 0.136.4">
+<link rel="alternate" href="http://localhost:1313/index.xml" type="application/rss+xml" title="points de vue d&#39;un codeur">
+<script src="http://localhost:1313/js/dark-mode.js"></script><script src="http://localhost:1313/vendor/lunr/lunr.min.js"></script><script src="http://localhost:1313/vendor/lunr/lunr.stemmer.support.js"></script>
+        <script src="http://localhost:1313/vendor/lunr/lunr.fr.js"></script><script src="http://localhost:1313/js/lunr-search.js" data-index="/search.json"></script><link rel="stylesheet" href="/style.min.css">
+<meta name="author" content="Miguel Moquillon">
+<link rel="stylesheet" href="/css/main.css">
+<script>setTheme('light');</script>
+
+
+
+
+
+ 
+
+<link href="/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+
+<script  src="http://localhost:1313/vendor/glightbox/js/glightbox.min.js"></script>
+ 
+  </head>
+  <body>
+    
+<div class="container fixed-top mw-100">
+  <div class="row justify-content-center">
+    <div class="col-sm-12 col-md-12 col-lg-10 col-xl-10">
+
+      <nav class="navbar navbar-expand-lg navbar-light fixed-top p-0">
+        <div class="container">
+
+          <a class="navbar-brand fw-bold" href="http://localhost:1313/">points de vue d&#39;un codeur</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav mb-2 mb-lg-0 align-items-baseline">
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link  active " title="Billets"
+                  href="/post/"> Billets</a>
+              </li>
+
+              
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link " title="Tags"
+                  href="/tags/"> Tags</a>
+              </li>
+
+              
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link " title="A Propos"
+                  href="/about/"> A Propos</a>
+              </li>
+
+              
+              
+
+
+                
+            
+
+            
+              <li class="nav-item nav-link">
+                <a id="dark-mode-toggle" class="bi bi-moon-stars" role="button"></a>
+              </li>
+
+              
+              
+              <li class="nav-item search-item">
+                <form id="search" class="search" role="search">
+                  <label for="search-input" class="bi bi-search search-icon"></label>
+                  <input type="search" id="search-input" class="search-input">
+                </form>
+              </li>
+              
+            </ul>
+
+            
+            <template id="search-heading" hidden data-results-none=""
+              data-results-one=""
+              data-results-many="">
+              <div class="row">
+                <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+                  <h1 id="search-title" class="search-title"></h1>
+                </div>
+              </div>
+            </template>
+
+            <template id="search-result" hidden>
+              <div class="row">
+                <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+                  <article class="content post">
+                    <h2><a class="summary-title-link"></a></h2>
+                    <div class="post-entry"></div>
+                    <div class="read-more-section">
+                      <h6 class="text-muted link-underline">
+                        <a class="read-more-link">
+                          Voir plus
+                          <i class="bi bi-arrow-right"></i>
+                        </a>
+                      </h6>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </template>
+            
+          </div>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+</div>
+    
+
+
+
+
+
+
+
+
+
+<header class="header-section ">
+
+  <div class="intro-header no-img mt-10">
+    <div class="container">
+      <div class="row justify-content-center">
+        
+        <div class="col-sm-12 col-md-12 col-lg-8 col-xl-8">
+          
+
+          
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            
+
+            <div class="post-heading">
+              
+
+              
+
+              
+              <h1 class="fw-semibold display-5 lh-1 mb-3"> 
+                Un benchmark sur le tri rapide dans 5 langages
+                
+              </h1>
+              
+              
+
+              
+
+              
+              
+              <span class="post-meta">
+  <div class="row post-meta text-muted">
+    <div class="col-sm-12 col-md-6 px-0">
+
+      
+
+  
+
+  &nbsp;22 novembre 2012
+
+  
+  
+  
+  
+
+</div>
+
+<div class="col-sm-12 col-md-6 text-sm-start text-md-end px-0">
+
+  
+    &nbsp;|&nbsp;<i class="bi bi-clock"></i>&nbsp;10&nbsp;minutes
+  
+
+  
+</div>
+
+  
+</div>
+</span>
+
+
+              
+              
+            </div>
+          </div>
+          
+        </div>
+        
+        
+      </div>
+      
+    </div>
+  </div>
+</header>
+
+
+
+    
+<div class="container" role="main">
+  <div class="row">
+
+    
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+      <div class="card-image card-image-blog p-0">
+        
+        
+          
+            <img src="/img/post/Coding.jpg" alt="/img/post/Coding.jpg" class="card-img-bottom rounded img-fluid lazyload">
+          
+        
+
+
+        
+      </div>
+    </div>
+    
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+      <article role="main" class="blog-post">
+        <p>L&rsquo;article de James Roper sur <a href="https://jazzy.id.au/default/2012/10/16/benchmarking_scala_against_java.html" target="_blank" class="my-link" rel="noopener">les performances de Scala et de Java via l&rsquo;exemple du tri rapide</a> m&rsquo;a donnée l&rsquo;idée, juste pour amusement, de réaliser le même benchmark mais avec 5 langages différents : C, Go, Java, Scala et Haskell ; on y retrouve donc ici à la fois des langages à orientation impérative et d&rsquo;autres à orientation fonctionnelle. L&rsquo;implémentation de l&rsquo;algorithme est celui utilisé dans son article mais déclinée selon deux axes pour les langages de nature impérative : un axe plus classique dans lequel la récursivité est utilisée, et un autre bien moins traditionnel dans lequel la récursivité est, au contraire, évitée.</p>
+<p>Pour commencer, le benchmark a été réalisé sur deux machines différentes :</p>
+<ul>
+<li>un portable Toshiba Satellite Pro A40 équipé d&rsquo;un processeur Pentium 4 Mobile 2,9GHz, de 2Go de RAM, d&rsquo;un disque dur 7200TPM de 100Go, le tout tournant sous GNU/Linux ArchLinux ;</li>
+<li>et un portable Acer 8942G doté d&rsquo;un processeur i7 720QM (1.6GHz), de 6Go de RAM et d&rsquo;un disque SSD Intel de 80Go, le tout tournant sous GNU/Linux KUbuntu 12.04.</li>
+</ul>
+<p>Afin que les implémentations avec et sans récursivité soient suffisamment comparables, j&rsquo;ai pris le choix de partir avec le même code de tri des sous listes autour du pivot. Le choix fait pour le second axe a été de remplacer la récursivité simplement par une boucle sur une pile dans laquelle les indexes des seuils de chaque sous-liste sont empilés puis dépilés au fur et à mesure du traitement. Vous trouverez les programmes dans un de mes <a href="https://gitorious.org/quicksort-benchmark/quicksort-benchmark/trees/master" target="_blank" class="my-link" rel="noopener">dépôts Git sur Gitorious</a>.</p>
+<p>Pour chaque langage, le test a été exécuté plusieurs fois jusqu&rsquo;à obtenir une déviation la plus petite possible et une certaine stabilité dans les résultats.</p>
+<p>Le test a d&rsquo;abord été réalisé avec le langage C et ceci selon les deux axes présentés ci-dessus. Les mesures du programme en C sont là pour établir une base de comparaison pour les différents langages. Il a été compilé classiquement avec l&rsquo;option -O2 de GCC. L&rsquo;outil de build utilisé est ici le traditionnel Make.</p>
+<p>Toshiba Satellite Pro A40, GCC 4.7.2 :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>Recursive quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 14ms with as standard deviation: 4.690416ms
+</span></span><span style="display:flex;"><span>Non-recursive quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 12ms with as standard deviation: 1.732051ms
+</span></span></code></pre></div><p>Acer 8942G, GCC 4.6.3 :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>Recursive quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 9ms with as standard deviation: 0.000000ms
+</span></span><span style="display:flex;"><span>Non-recursive quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 8ms with as standard deviation: 0.000000ms
+</span></span></code></pre></div><p>Compte tenu de la déviation, sur le vieux PC portable, les deux versions du tri rapide ont des résultats proches. Quoiqu&rsquo;il en soit, sur les deux configurations, la version du tri rapide sans récursivité présente de meilleurs performances, et ceci bien que le compilateur supporte le <em>tail-recursion</em> (optimisation des appels récursifs en queue, c&rsquo;est-à-dire en fin de fonction). Je constate aussi que le tri non récursif est moins sujet à la variance des 100 mesures sur le Toshiba, confirmé à chaque exécution du test. Chose intéressante, je n&rsquo;obtiens pas de variances entre les mesures dans le test sur le portable PC récent.</p>
+<p>Quitte à tester le programme en C, faisons le aussi avec le même programme mais en Go, le langage développé par des concepteurs même du C (Rob Pike et Ken Thompson). Évidemment, le langage étant récent, je ne m&rsquo;attend pas à une grande surprise. A noter que j&rsquo;ai pris prétexte du benchmark pour essayer ce langage.</p>
+<p>Toshiba Satellite Pro A40, Go 1 :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>Recursive quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 26ms with as standard deviation: 5.247003228167484ms
+</span></span><span style="display:flex;"><span>Non recursive quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 29ms with as standard deviation: 2.783526440973752ms
+</span></span></code></pre></div><p>Acer 8942G, Go 1 :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>Recursive quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 13ms with as standard deviation: 0.5799725093485035ms                                                                                                                         
+</span></span><span style="display:flex;"><span>Non recursive quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 14ms with as standard deviation: 0.43859390055038383ms
+</span></span></code></pre></div><p>Première remarque, compte tenu de la déviation sur le vieux PC portable, le temps d&rsquo;exécution des deux versions sont là aussi proches. Mais, au contraire de la version C, c&rsquo;est le tri récursif qui présente de meilleurs performances. Ceci ne doit pas surprendre car le compilateur Go de Google implémente aussi le <em>tail-recursion</em> mais de façon, semble t&rsquo;il, plus efficace que le compilateur GCC. Au vue du résultat, finalement, il n&rsquo;y a pas lieu de se triturer les méninges pour remplacer la récursivité lorsque celle-ci est naturelle à l&rsquo;algorithme et qu&rsquo;elle est en queue d&rsquo;une fonction. Seconde remarque, les performances du programme en Go sont derrières celles de celui en C mais, au regard de la jeunesse du langage, elles sont plutôt bonnes et laissent présager de belles surprises à l&rsquo;avenir. De plus, la déviation standard est relativement faible, ce qui démontre une certaine stabilité dans l&rsquo;exécution du programme.</p>
+<p>Maintenant, passons à Java (version 1.6.0 ici) qui lui ne supporte pas l&rsquo;optimisation <em>tail-recursion</em>. La différence cette fois-ci avec les deux précédents langages est qu&rsquo;en Java nous pouvons exprimer le tri sur des éléments de plus haute abstraction. En l&rsquo;occurrence, les fonctions de tri sont définies pour des éléments qui satisfont l&rsquo;interface <code>java.lang.Comparable</code>. L&rsquo;outil de build utilisé ici est Maven (version 3.0.4) et le plugin <code>exec-maven-plugin</code> est utilisé pour exécuter le programme une fois celui-ci compilé.</p>
+<p>Toshiba Satellite Pro A40, Java OpenJDK 1.6.0 Update 24 :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>Recursive quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 184ms with as standard deviation: 23.958297101421877ms
+</span></span><span style="display:flex;"><span>Non-recursive quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 201ms with as standard deviation: 30.56141357987225ms
+</span></span></code></pre></div><p>Acer 8942G, Java Sun HotSpot 1.6.0 Update 29:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>Recursive quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 17ms with as standard deviation: 3.3166247903554ms
+</span></span><span style="display:flex;"><span>Non-recursive quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 21ms with as standard deviation: 3.1622776601683795ms
+</span></span></code></pre></div><p>Les résultats du programme en Java m&rsquo;ont surpris. En effet, la version du tri non-récursif est bien moins performante que celle récursive alors que le compilateur Java ne supporte pas le <em>tail-recursion</em>. Une explication peut être trouvée à la lecture du byteode de chacune des versions du tri. En effet, on remarque un plus grand nombre d&rsquo;appels de type <code>invokeinterface</code> et <code>invokestatic</code> dans le tri non-récursif ; par exemple, j&rsquo;ai compté 21 <code>invokeinterface</code> contre 10 dans le tri récursif. De plus, les deux seuls appels <code>invokestatic</code> dans la version récursive correspond justement aux deux appels récursifs du tri. En remplaçant l&rsquo;utilisation d&rsquo;une instance <code>Deque</code> par un tableau pour représenter la pile dans le tri non récursif, on améliore les performances pour s&rsquo;approcher de celles de la version récursive (18ms en temps moyen avec la même déviation standard). Sinon, vis à vis des mesures, le programme Java présente une variance des mesures plus importante que sa contre-partie en C ou en Go, mais reste toutefois modérée.</p>
+<p>Passons maintenant au programme en Scala. Ici, SBT est utilisé comme outil de build. Comme avec Java, le langage nous permet d&rsquo;exprimer une plus grande abstraction dans la définition de la fonction de tri ; elle peut s&rsquo;appliquer sur toute liste ou tableau d&rsquo;éléments qui satisfont le trait <code>Ordered</code>. Les traits apportent une plus forte expressivité que les interfaces dans Java. Ceux-ci, couplés avec la généricité, permettent de représenter des types algébriques avec lesquels différent typage de second ordre contraint peut être défini, dont celui F-Bound caractéristique de la programmation objet. On obtient alors une plus haute abstraction. Contrairement avec les autres langages, ce n&rsquo;est ici plus les aspects récursif et non-récursif qui m&rsquo;ont intéressé mais les approches impératives et fonctionnelles que supportent le langage Scala.</p>
+<p>Toshiba Satellite Pro A40, Scala 2.9.2 :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>Imperative quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 489ms with as standard deviation: 38.98717737923585ms
+</span></span><span style="display:flex;"><span>Functional quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 1093ms with as standard deviation: 22.715633383201094ms
+</span></span></code></pre></div><p>Acer 8942G, Scala 2.9.1 :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>Imperative quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 83ms with as standard deviation: 11.704699910719626ms
+</span></span><span style="display:flex;"><span>Functional quicksort -&gt; mean time over <span style="color:#ae81ff">100</span> samples: 128ms with as standard deviation: 22.24859546128699ms
+</span></span></code></pre></div><p>Les deux formes utilisent la récursion et le compilateur Scala supporte l&rsquo;optimisation <em>tail-recursion</em>. L&rsquo;approche fonctionnelle utilise l&rsquo;aptitude du langage à exprimer clairement l&rsquo;idée sous-jacente au tri rapide mais avec toutefois des performances plutôt déplorable. Quoiqu&rsquo;il en soit, nous remarquons que le programme équivalent à son pendant en Java est bien moins performant. A côté de ceci, les variances entre les mesures sont fortes.</p>
+<p>Comparons maintenant le programme en Scala sous sa forme fonctionnelle avec celui équivalent mais en Haskell. Celui-ci est un langage fonctionnel qui offre un niveau abstraction inégalé comparé aux langages impératifs. Ici, une bibliothèque dédiée aux tests de performances, Criterion, est utilisée et permet d&rsquo;avoir des chiffres bien plus pertinents. Parce que la génération aléatoire de la liste à trier est une des fonctions avec la laquelle est composée l&rsquo;appel à la fonction de tri, il a été nécessaire de mesurer son temps de génération afin d&rsquo;en déduire celui du tri. Il a fallu faire aussi avec les propriétés paresseuses du langage : tant que les éléments de la liste ne sont pas accédés, ceux-ci ne sont pas générés. L&rsquo;utilisation de la fonction <code>nf</code> de Criterion pour mesurer les performances du tri permet justement de forcer le tri de la liste et donc aussi sa génération.</p>
+<p>Toshiba Satellite Pro A40, GHC 7.6.1 :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>warming up
+</span></span><span style="display:flex;"><span>estimating clock resolution...
+</span></span><span style="display:flex;"><span>mean is 5.211127 us <span style="color:#f92672">(</span><span style="color:#ae81ff">160001</span> iterations<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>found <span style="color:#ae81ff">286073</span> outliers among <span style="color:#ae81ff">159999</span> samples <span style="color:#f92672">(</span>178.8%<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">147056</span> <span style="color:#f92672">(</span>91.9%<span style="color:#f92672">)</span> low severe
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">139017</span> <span style="color:#f92672">(</span>86.9%<span style="color:#f92672">)</span> high severe
+</span></span><span style="display:flex;"><span>estimating cost of a clock call...
+</span></span><span style="display:flex;"><span>mean is 1.061649 us <span style="color:#f92672">(</span><span style="color:#ae81ff">49</span> iterations<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>benchmarking random list generation
+</span></span><span style="display:flex;"><span>collecting <span style="color:#ae81ff">100</span> samples, <span style="color:#ae81ff">1</span> iterations each, in estimated 33.02100 s
+</span></span><span style="display:flex;"><span>mean: 2.250232 ms, lb 2.241430 ms, ub 2.258059 ms, ci 0.950
+</span></span><span style="display:flex;"><span>std dev: 42.47253 us, lb 36.00341 us, ub 50.80494 us, ci 0.950
+</span></span><span style="display:flex;"><span>found <span style="color:#ae81ff">5</span> outliers among <span style="color:#ae81ff">100</span> samples <span style="color:#f92672">(</span>5.0%<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">4</span> <span style="color:#f92672">(</span>4.0%<span style="color:#f92672">)</span> low mild
+</span></span><span style="display:flex;"><span>variance introduced by outliers: 11.368%
+</span></span><span style="display:flex;"><span>variance is moderately inflated by outliers
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>benchmarking quicksort
+</span></span><span style="display:flex;"><span>collecting <span style="color:#ae81ff">100</span> samples, <span style="color:#ae81ff">1</span> iterations each, in estimated 69.37261 s
+</span></span><span style="display:flex;"><span>mean: 711.1199 ms, lb 704.3110 ms, ub 722.0640 ms, ci 0.950
+</span></span><span style="display:flex;"><span>std dev: 43.62053 ms, lb 28.08513 ms, ub 67.92878 ms, ci 0.950
+</span></span><span style="display:flex;"><span>found <span style="color:#ae81ff">2</span> outliers among <span style="color:#ae81ff">100</span> samples <span style="color:#f92672">(</span>2.0%<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">2</span> <span style="color:#f92672">(</span>2.0%<span style="color:#f92672">)</span> high severe
+</span></span><span style="display:flex;"><span>variance introduced by outliers: 58.505%
+</span></span><span style="display:flex;"><span>variance is severely inflated by outliers
+</span></span></code></pre></div><p>Acer 8942G, GHC 7.4.1 :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>warming up
+</span></span><span style="display:flex;"><span>estimating clock resolution...
+</span></span><span style="display:flex;"><span>mean is 1.646377 us <span style="color:#f92672">(</span><span style="color:#ae81ff">320001</span> iterations<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>found <span style="color:#ae81ff">2196</span> outliers among <span style="color:#ae81ff">319999</span> samples <span style="color:#f92672">(</span>0.7%<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">1636</span> <span style="color:#f92672">(</span>0.5%<span style="color:#f92672">)</span> high severe
+</span></span><span style="display:flex;"><span>estimating cost of a clock call...
+</span></span><span style="display:flex;"><span>mean is 43.42828 ns <span style="color:#f92672">(</span><span style="color:#ae81ff">11</span> iterations<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>found <span style="color:#ae81ff">1</span> outliers among <span style="color:#ae81ff">11</span> samples <span style="color:#f92672">(</span>9.1%<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">1</span> <span style="color:#f92672">(</span>9.1%<span style="color:#f92672">)</span> high severe
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>benchmarking random list generation
+</span></span><span style="display:flex;"><span>collecting <span style="color:#ae81ff">100</span> samples, <span style="color:#ae81ff">1</span> iterations each, in estimated 18.22550 s
+</span></span><span style="display:flex;"><span>mean: 1.115150 ms, lb 1.078057 ms, ub 1.169435 ms, ci 0.950
+</span></span><span style="display:flex;"><span>std dev: 227.4210 us, lb 168.8725 us, ub 315.9030 us, ci 0.950
+</span></span><span style="display:flex;"><span>found <span style="color:#ae81ff">8</span> outliers among <span style="color:#ae81ff">100</span> samples <span style="color:#f92672">(</span>8.0%<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">4</span> <span style="color:#f92672">(</span>4.0%<span style="color:#f92672">)</span> high mild
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">4</span> <span style="color:#f92672">(</span>4.0%<span style="color:#f92672">)</span> high severe
+</span></span><span style="display:flex;"><span>variance introduced by outliers: 94.661%
+</span></span><span style="display:flex;"><span>variance is severely inflated by outliers
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>benchmarking quicksort
+</span></span><span style="display:flex;"><span>collecting <span style="color:#ae81ff">100</span> samples, <span style="color:#ae81ff">1</span> iterations each, in estimated 27.53069 s
+</span></span><span style="display:flex;"><span>mean: 266.7308 ms, lb 265.7461 ms, ub 267.7269 ms, ci 0.950
+</span></span><span style="display:flex;"><span>std dev: 5.064837 ms, lb 4.531545 ms, ub 5.731438 ms, ci 0.950
+</span></span><span style="display:flex;"><span>variance introduced by outliers: 12.268%
+</span></span><span style="display:flex;"><span>variance is moderately inflated by outliers
+</span></span></code></pre></div><p>Le tri est réalisé en 709ms environ avec la vieille machine tandis que celui-ci est bouclé en 266ms sur la machine plus récente. On a ici des résultats mitigés : bien plus performant sur le portable Toshiba que le programme en Scala, le programme en Haskell l&rsquo;est moins sur le portable Acer. Toutefois, si la variance est modérée sur la machine récente, elle est bien plus importante sur la plus vieille machine. Globalement, le programme en Haskell est moins performant que ce à quoi je m&rsquo;attendais, et il faudra probablement user de techniques particulières pour atteindre de meilleures performances (mais à quel prix ? Et avec quelle complexité ?)</p>
+<p>Si vous les programmes du benchmark vous intéresse, vous les trouverez dans un de mes <a href="https://gitorious.org/quicksort-benchmark/quicksort-benchmark/trees/master" target="_blank" class="my-link" rel="noopener">dépôts Git sur Gitorious</a>. Amusez-vous bien &hellip;</p>
+
+      </article>
+    </div>
+  </div>
+
+  
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1">
+      <hr class="m-0"/>
+    </div>
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-2">
+      
+      <div class="blog-tags">
+        
+        <a href="http://localhost:1313/tags/langages/">langages</a>
+        
+        <a href="http://localhost:1313/tags/c/">C</a>
+        
+        <a href="http://localhost:1313/tags/go/">Go</a>
+        
+        <a href="http://localhost:1313/tags/haskell/">Haskell</a>
+        
+        <a href="http://localhost:1313/tags/java/">Java</a>
+        
+        <a href="http://localhost:1313/tags/scala/">Scala</a>
+        
+      </div>
+      
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+      
+    </div>
+
+    
+
+    <div class="col-lg-8 offset-lg-2 col-md-12 offset-md-1 pt-4">
+      
+      <ul class="list-group list-group-horizontal" style="flex-direction: row">
+        
+        <li class="list-group-item b-0 p-0">
+
+          <a type="button" class="btn btn-dark" role="button" href="http://localhost:1313/post/langages_imp%C3%A9ratifs_et_fonctionnels/"
+            data-toggle="tooltip" data-placement="top" title="Langages impératifs vs fonctionnels">&larr;
+            Billet précédent</a>
+        </li>
+        
+
+
+        
+        <li class="list-group-item ms-auto b-0 p-0">
+          <a type="button" class="btn btn-dark" role="button" href="http://localhost:1313/post/les_programmations_orientees_objet/"
+            data-toggle="tooltip" data-placement="top" title="Les programmations orientées objet">Billet suivant
+            &rarr;</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+    </div>
+  </div>
+  
+</div>
+
+<div class="">
+  
+  
+
+  
+  
+  
+  <div class="disqus-comments">
+    <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "miguel-moquillon-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+  </div>
+  
+  
+  
+
+</div>
+
+    
+
+
+<footer>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <ul
+          class="list-inline list-group list-group-horizontal text-center footer-links d-flex justify-content-center flex-row">
+
+          
+          
+          <li>
+            <a href="" title="RSS">
+              <span class="mx-2">
+                <i class="bi bi-rss"></i>
+              </span>
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <p class="credits copyright text-muted">
+          
+          
+          Miguel Moquillon
+          
+          
+
+          &nbsp;&bull;&nbsp;&copy;
+          
+          2012 - 2024
+          
+
+          
+          &nbsp;&bull;&nbsp;
+          <a href="http://localhost:1313/">points de vue d&#39;un codeur</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          Généré avec <a href="https://gohugo.io">Hugo</a> & <a href="https://github.com/binokochumolvarghese/lightbi-hugo">Lightbi.</a>&nbsp; Made with ❤ by <a href="https://binovarghese.com">Bino</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer><script src="http://localhost:1313/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script> hljs.highlightAll(); </script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre.chroma").forEach(function (element) {
+      element.style.padding = "0";
+    });
+  });
+</script>
+    
+  </body>
+</html>
+

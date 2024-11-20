@@ -1,0 +1,40 @@
+baseURL = 'https://www.moquillon.fr/'
+DefaultContentLanguage = "fr"
+languageCode = 'fr-FR'
+title = "points de vue d'un codeur"
+theme = 'lightbi-hugo'
+enableRobotsTXT = true
+
+[services]
+  [services.disqus]
+    shortname = 'miguel-moquillon-blog'
+
+[Params]
+    description = "Blog d'un codeur sur la programmation, les langages, l'agilité"
+    hideAuthor = true
+    hidePostImage = false
+    selfHosted = true
+    useHLJS = true
+    versionHLJS = "11.9.0"
+    lunrSearch = true
+    dateFormat = "02 January 2006"
+    lastmod = true
+    readingTime = true
+    since = 2012
+    previewCardImagePlacement = "top"
+    mainSections = ["post"]
+    rss = true
+    comments = true
+
+[Params.Author]
+    name = 'Miguel Moquillon'
+
+[sitemap]
+  changefreq = "monthly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+  [[menu.main]]
+    name = "Tags"
+    url = "/tags/"
+    weight = 2

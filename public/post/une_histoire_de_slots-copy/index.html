@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Une histoire de slots - points de vue d&#39;un codeur</title>
+<meta name="description" content="Présentation des slots dans des langages de programmation comme Pharo">
+<script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "points de vue d\u0027un codeur",
+    
+    "url": "http:\/\/localhost:1313\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "http:\/\/localhost:1313\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "http:\/\/localhost:1313\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "http:\/\/localhost:1313\/post\/une_histoire_de_slots-copy\/",
+          "name": "Une histoire de slots"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : ""
+  },
+  "headline": "Une histoire de slots",
+  "description" : "Présentation des slots dans des langages de programmation comme Pharo",
+  "inLanguage" : "en",
+  "wordCount":  1482 ,
+  "datePublished" : "2014-03-04T00:00:00",
+  "dateModified" : "2014-03-04T00:00:00",
+  "image" : "http:\/\/localhost:1313\/",
+  "keywords" : [ "programmation, méta-programmation, slot" ],
+  "mainEntityOfPage" : "http:\/\/localhost:1313\/post\/une_histoire_de_slots-copy\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "http:\/\/localhost:1313\/",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "http:\/\/localhost:1313\/",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+<meta property="og:title" content="Une histoire de slots" />
+<meta property="og:description" content="Présentation des slots dans des langages de programmation comme Pharo">
+<meta property="og:image" content="http://localhost:1313/img/post/slot.jpg" />
+<meta property="og:url" content="http://localhost:1313/post/une_histoire_de_slots-copy/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="points de vue d&#39;un codeur" />
+<link rel="apple-touch-icon" sizes="180x180" href=" http://localhost:1313/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon/favicon-16x16.png">
+
+
+<meta name="generator" content="Hugo 0.136.4">
+<link rel="alternate" href="http://localhost:1313/index.xml" type="application/rss+xml" title="points de vue d&#39;un codeur">
+<script src="http://localhost:1313/js/dark-mode.js"></script><script src="http://localhost:1313/vendor/lunr/lunr.min.js"></script><script src="http://localhost:1313/js/lunr-search.js" data-index="/search.json"></script><link rel="stylesheet" href="/style.min.css">
+<meta name="author" content="Miguel Moquillon">
+<link rel="stylesheet" href="/css/main.css">
+<script>setTheme('light');</script>
+
+
+
+
+
+  </head>
+  <body>
+    
+<div class="container fixed-top mw-100">
+  <div class="row justify-content-center">
+    <div class="col-sm-12 col-md-12 col-lg-10 col-xl-10">
+
+      <nav class="navbar navbar-expand-lg navbar-light fixed-top p-0">
+        <div class="container">
+
+          <a class="navbar-brand fw-bold" href="http://localhost:1313/">points de vue d&#39;un codeur</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav mb-2 mb-lg-0 align-items-baseline">
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link  active " title="Billets"
+                  href="/post/"> Billets</a>
+              </li>
+
+              
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link " title="A Propos"
+                  href="/about/"> A Propos</a>
+              </li>
+
+              
+              
+
+
+                
+            
+
+            
+              <li class="nav-item nav-link">
+                <a id="dark-mode-toggle" class="bi bi-moon-stars" role="button"></a>
+              </li>
+
+              
+              
+              <li class="nav-item search-item">
+                <form id="search" class="search" role="search">
+                  <label for="search-input" class="bi bi-search search-icon"></label>
+                  <input type="search" id="search-input" class="search-input">
+                </form>
+              </li>
+              
+            </ul>
+
+            
+            <template id="search-heading" hidden data-results-none=""
+              data-results-one=""
+              data-results-many="">
+              <div class="row">
+                <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+                  <h1 id="search-title" class="search-title"></h1>
+                </div>
+              </div>
+            </template>
+
+            <template id="search-result" hidden>
+              <div class="row">
+                <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+                  <article class="content post">
+                    <h2><a class="summary-title-link"></a></h2>
+                    <div class="post-entry"></div>
+                    <div class="read-more-section">
+                      <h6 class="text-muted link-underline">
+                        <a class="read-more-link">
+                          Read More
+                          <i class="bi bi-arrow-right"></i>
+                        </a>
+                      </h6>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </template>
+            
+          </div>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+</div>
+    
+
+
+
+
+
+
+
+
+
+<header class="header-section ">
+
+  <div class="intro-header no-img mt-10">
+    <div class="container">
+      <div class="row justify-content-center">
+        
+        <div class="col-sm-12 col-md-12 col-lg-8 col-xl-8">
+          
+
+          
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            
+
+            <div class="post-heading">
+              
+
+              
+
+              
+              <h1 class="fw-semibold display-5 lh-1 mb-3"> 
+                Une histoire de slots
+                
+              </h1>
+              
+              
+
+              
+
+              
+              
+              <span class="post-meta">
+  
+  
+  &nbsp;04 March 2014
+
+  
+
+  
+
+  
+</span>
+
+
+              
+              
+            </div>
+          </div>
+          
+        </div>
+        
+        
+      </div>
+      
+    </div>
+  </div>
+</header>
+
+
+
+    
+<div class="container" role="main">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+
+      <div class="card-image card-image-blog p-0">
+        
+        
+          
+            <img src="/img/post/slot.jpg" alt="/img/post/slot.jpg" class="card-img-bottom rounded img-fluid lazyload">
+          
+        
+
+
+        
+      </div>
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+      <article role="main" class="blog-post">
+        <p>L&rsquo;amélioration de la structuration du code d&rsquo;un programme, la séparation du métier et des concepts manipulés d&rsquo;avec les aspects techniques, est le Saint Graal que poursuivent sans fin les développeurs. Dans ce but, de nombreuses techniques ont fait leur apparition dont nous pouvons citer les <em>traits</em> ou les <em>annotations</em>. A côté de ceux-ci, il existe une technique élégante et uniforme que sont les <em>slots</em>. Mais, que sont ces derniers et en quoi peuvent ils nous aider dans notre quête ?</p>
+<p>Un adage veut qu&rsquo;un bon développeur soit un développeur paresseux. Ce qui se cache derrière cette paresse est l&rsquo;aptitude du codeur à automatiser ses tâches redondantes et souvent ennuyeuses et de tout faire pour faciliter son boulot. L&rsquo;avantage de cette attitude est évidemment pour l&rsquo;entreprise un gain de productivité à terme. En fait, à y regarder de près, le développeur ne fait que s&rsquo;aligner aux lois de la physique : minimiser l&rsquo;entropie.
+Un des aspects de cette caractéristique est, pour le programmeur, de minimiser la duplication de codes et de factoriser les responsabilités et, pour ce faire, il va user de techniques et de moyens qu&rsquo;il a en sa possession via l&rsquo;outillage et surtout son langage de programmation.</p>
+<p>La structuration du code est l&rsquo;une de ces techniques. Elle est vieille de plus de 30 ans mais n&rsquo;a cessé et ne cesse de continuer à évoluer. L&rsquo;<em>AOP</em> (Aspect-Oriented Programming), les <em>traits</em>, les <em>mixins</em>, les <em>closures</em>, etc. ne sont que des aspects de celle-ci dans leur objectif de modulariser non seulement le code métier mais aussi et surtout le code transversal au métier et aux fonctionnalités du logiciel. Avec l&rsquo;<em>AOP</em>, nous pouvons définir des composants d&rsquo;ordre technique comme la génération de traces ou la validation des autorisations d&rsquo;appel d&rsquo;opérations. Ces composants sont ensuite tissés aux objets métiers à l&rsquo;exécution ou à la compilation ; l&rsquo;<em>AOP</em> permet de maintenir d&rsquo;un côté les caractéristiques techniques et de l&rsquo;autre les modules métiers, évitant ainsi de les entacher de considération techniques.  Les <em>mixins</em> et les <em>traits</em> sont deux concepts différents permettant de définir des propriétés, d&rsquo;ordre technique ou métier, transversales aux objets métiers puis de les associer à ces derniers de manière statique ou dynamique. Par exemple, l&rsquo;ordonnancement ou encore la persistance peut être définie dans un <em>mixin</em> ou un <em>trait</em>, indépendamment des objets métiers des applications. Ces deux techniques ont été popularisées respectivement par les langages <a href="https://www.ruby-lang.org/fr/" target="_blank" class="my-link" rel="noopener">Ruby</a> et <a href="https://selflanguage.org/" target="_blank" class="my-link" rel="noopener">Self</a>. Les annotations, popularisées par <a href="https://www.java.com/fr/" target="_blank" class="my-link" rel="noopener">Java</a>, constituent une autre technique qui permet de qualifier sémantiquement des objets et d&rsquo;attacher à celles-ci un comportement qui peut aller jusqu&rsquo;à la génération de codes ; par exemple, des objets peuvent être annotés avec des marqueurs de gestion de transactions ou encore d&rsquo;annotations métiers propres au domaine de l&rsquo;application.</p>
+<p>Pourtant, il existe un autre concept popularisé par Self en même temps que les <em>traits</em> : les <em>slots</em>. Ces derniers ne sont pas nouveaux puisqu&rsquo;ils furent introduit par CLOS (Common Lisp Object System). (Dans CLOS comme dans Self, ils sont appelés <em>descripteurs de slot</em>). On retrouve ces derniers dans le langage <a href="https://iolanguage.org/" target="_blank" class="my-link" rel="noopener">Io</a> et actuellement un travail est réalisé pour les intégrer à terme dans <a href="https://pharo.org/" target="_blank" class="my-link" rel="noopener">Pharo</a>. Mais qu&rsquo;est-ce qu&rsquo;un <em>slot</em> ou <em>descripteur de slot</em> ? Dans le contexte d&rsquo;un langage orienté-objet, un <em>slot</em> est la réification du point d&rsquo;accès aux propriétés d&rsquo;un objet ou, plus exactement, du mécanisme d&rsquo;envoi/réception de messages (cf. mon <a href="/post/les_programmations_orientees_objet/">billet</a> sur les différentes POO). Tout accès aux propriétés d&rsquo;un objet se fait par l&rsquo;intermédiaire des slots qui, non seulement peuvent contrôler l&rsquo;accès en lecture et en écriture de ces propriétés, mais aussi contenir des informations sémantiques sur celles-ci. Ils constituent une interface homogène d&rsquo;accès aux propriétés de l&rsquo;objet. Dans Self et <a href="https://newspeaklanguage.org/" target="_blank" class="my-link" rel="noopener">Newspeak</a>, le slot est un objet particulier qui agit comme une méthode retournant toujours une valeur (que celle-ci soit calculée dans le cas d&rsquo;une méthode ou mémorisée dans le cas d&rsquo;un attribut). Selon les langages de programmation, les slots peuvent n&rsquo;être définis que pour l&rsquo;accès aux champs d&rsquo;un objet. Parce que c&rsquo;est aussi un objet, le slot peut être manipulé comme n&rsquo;importe quel autre objet du langage et, par voie de conséquence, il est possible alors de lui affecter aussi un comportement.</p>
+<p>Pour illustrer mon propos, voici un petit exemple dans un pseudo-langage dans lequel le symbole <code>.</code> représente un slot (ou plus exactement son accès) et <code>self</code> fait référence à l&rsquo;objet lui-même (ici le <code>Point</code>) :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-io" data-lang="io"><span style="display:flex;"><span>Point<span style="color:#f92672">.</span>x <span style="color:#f92672">=</span> <span style="color:#ae81ff">3</span>
+</span></span><span style="display:flex;"><span>Point<span style="color:#f92672">.</span>y <span style="color:#f92672">=</span> <span style="color:#ae81ff">8</span>
+</span></span><span style="display:flex;"><span>Point<span style="color:#f92672">.</span>move <span style="color:#f92672">=</span> <span style="color:#f92672">(</span>abs<span style="color:#f92672">,</span> ord<span style="color:#f92672">)</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>  self x <span style="color:#f92672">+=</span> abs
+</span></span><span style="display:flex;"><span>  self y <span style="color:#f92672">+=</span> ord
+</span></span><span style="display:flex;"><span>  self
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>Point<span style="color:#f92672">.</span>move<span style="color:#f92672">.</span>afterInvocation <span style="color:#f92672">=</span> <span style="color:#f92672">(</span>abs<span style="color:#f92672">,</span> ord<span style="color:#f92672">)</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>  View current update<span style="color:#f92672">(</span>self<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>Ici, nous ajoutons dynamiquement trois slots aux points. Dans les deux premières lignes, les slot réfèrent respectivement les coordonnées <code>x</code> et <code>y</code> des points initialisées ici avec des valeurs. Quant à la troisième ligne, le slot réfère une opération <code>move</code>. Les deux premiers slots retourneront respectivement <code>3</code> et <code>8</code> tandis que le troisème, une fois son action accomplie, retournera par défaut le point lui même. La dernière ligne spécifie quoi faire à la suite de l&rsquo;invocation de l&rsquo;opération <code>move</code> : mettre à jour l&rsquo;IHM dans laquelle est dessiné le point. Dans mon pseudo-langage, par homogénéité, les propriétés d’un slot (par exemple <code>afterInvocation</code>) sont elles aussi des slots et ici le slot <code>afterInvocation</code> est spécifique à tous les slots et spécifie ce qui doit être fait une fois l&rsquo;opération référée par le slot ait été invoquée.</p>
+<p>Ainsi, au travers de l&rsquo;exemple, nous pouvons constater que les slots de l&rsquo;objet sont aussi des objets à qui, non seulement nous pouvons invoquer des opérations, mais aussi définir des slots.
+Parce qu&rsquo;un slot peut représenter un point d&rsquo;accès vers un autre objet, les relations inter-objets deviennent mécaniquement des citoyens de première classe au même titre que l&rsquo;objet (ou la classe dans un langage orienté-classes). Pour illustrer ceci, imaginons un employeur qui a plusieurs employés et des employés qui sont rattachés à un et un seul employeur :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-io" data-lang="io"><span style="display:flex;"><span>Employer<span style="color:#f92672">.</span>employees <span style="color:#f92672">=</span> List empty
+</span></span><span style="display:flex;"><span>Employer<span style="color:#f92672">.</span>employees<span style="color:#f92672">.</span>add<span style="color:#f92672">.</span>afterInvocation <span style="color:#f92672">=</span> <span style="color:#f92672">(</span>e<span style="color:#f92672">)</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">(</span>e employer <span style="color:#f92672">==</span> self<span style="color:#f92672">)</span> ifFalse <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    e employer <span style="color:#f92672">=</span> self
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>  self
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Employee<span style="color:#f92672">.</span>employer <span style="color:#f92672">=</span> None
+</span></span><span style="display:flex;"><span>Employee<span style="color:#f92672">.</span>employer<span style="color:#f92672">.</span>onWrite <span style="color:#f92672">=</span> <span style="color:#f92672">(</span>e<span style="color:#f92672">)</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">(</span>e employees contains<span style="color:#f92672">(</span>self<span style="color:#f92672">))</span> ifFalse <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    e employees add<span style="color:#f92672">(</span>self<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>  self
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>Dans le code ci-dessus, nous définissons des slots respectivement d&rsquo;ajout d&rsquo;un employé à un employeur et de spécification d&rsquo;un nouvel employeur à un employé. Chaque nouveau employé de l&rsquo;employeur mettra automatiquement la référence <code>employer</code> de l&rsquo;employé avec son nouveau employeur. De même, chaque mise-à-jour de l&rsquo;employeur de l&rsquo;employé ajoutera ce dernier parmi les employés de son nouveau employeur :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-io" data-lang="io"><span style="display:flex;"><span>anEmployee <span style="color:#f92672">=</span> Employee<span style="color:#f92672">()</span>
+</span></span><span style="display:flex;"><span>anEmployer <span style="color:#f92672">=</span> Employer<span style="color:#f92672">()</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>anEmployer employees add<span style="color:#f92672">(</span>anEmployee<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>Assertion assertThat<span style="color:#f92672">(</span>anEmployee employer<span style="color:#f92672">,</span> is<span style="color:#f92672">(</span>anEmployer<span style="color:#f92672">))</span>
+</span></span><span style="display:flex;"><span>Assertion assertThat<span style="color:#f92672">(</span>anEmployer employees<span style="color:#f92672">,</span> contains<span style="color:#f92672">(</span>anEmployee<span style="color:#f92672">))</span>
+</span></span></code></pre></div><p>Les slots <code>employees</code> et <code>employer</code> représentent donc des relations qui peuvent être manipulés comme de simples objets et qui permettent de maintenir la cohérence des relations entre l&rsquo;employeur et les employés. Nous pouvons aller plus loin en introduisant un mécanisme de création et de mise en relations hiérarchiques de slots comme avec les objets (ou les classes d&rsquo;objets) :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-io" data-lang="io"><span style="display:flex;"><span>ManyToOneSlot <span style="color:#f92672">=</span> Slot <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>  vars <span style="color:#f92672">:=</span> <span style="color:#f92672">[</span> <span style="color:#960050;background-color:#1e0010">$</span>oppositeSlot <span style="color:#f92672">],</span>
+</span></span><span style="display:flex;"><span>  initialize <span style="color:#f92672">=</span> <span style="color:#f92672">(</span>slotSymbol<span style="color:#f92672">,</span> classSymbol<span style="color:#f92672">)</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    oppositeClass <span style="color:#f92672">=</span> System find<span style="color:#f92672">(</span>classSymbol<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    this oppositeSlot <span style="color:#f92672">=</span> oppositeClass slot<span style="color:#f92672">(</span>slotSymbol<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    this
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">},</span>
+</span></span><span style="display:flex;"><span>  onChange <span style="color:#f92672">:=</span> <span style="color:#f92672">(</span>anInstance<span style="color:#f92672">)</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">((</span>anInstance slot<span style="color:#f92672">(</span>this oppositeSlot<span style="color:#f92672">))</span> <span style="color:#f92672">==</span> self<span style="color:#f92672">)</span> ifFalse <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">(</span>anInstance slot<span style="color:#f92672">(</span>this oppositeSlot<span style="color:#f92672">))</span> write<span style="color:#f92672">(</span>self<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>OneToManySlot <span style="color:#f92672">=</span> Slot <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>  vars <span style="color:#f92672">:=</span> <span style="color:#f92672">[</span> <span style="color:#960050;background-color:#1e0010">$</span>oppositeSlot <span style="color:#f92672">],</span>
+</span></span><span style="display:flex;"><span>  initialize <span style="color:#f92672">:=</span> <span style="color:#f92672">(</span>slotSymbol<span style="color:#f92672">,</span> classSymbol<span style="color:#f92672">)</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    oppositeClass <span style="color:#f92672">=</span> System find<span style="color:#f92672">(</span>classSymbol<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    this oppositeSlot <span style="color:#f92672">=</span> oppositeClass slot<span style="color:#f92672">(</span>slotSymbol<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    this
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">},</span>
+</span></span><span style="display:flex;"><span>  onChange <span style="color:#f92672">:=</span> <span style="color:#f92672">(</span>anInstance<span style="color:#f92672">)</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">((</span>anInstance slot<span style="color:#f92672">(</span>this oppositeSlot<span style="color:#f92672">))</span> contains<span style="color:#f92672">(</span>self<span style="color:#f92672">))</span> ifFalse <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">(</span>anInstance slot<span style="color:#f92672">(</span>this oppositeSlot<span style="color:#f92672">))</span> add<span style="color:#f92672">(</span>self<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>où <code>$</code> désigne un symbole, <code>this</code> fait référence au slot lui-meme, <code>self</code> fait référence ici à l&rsquo;objet qui porte le slot, <code>slot</code> retourne soit le slot nommé par le symbole passé en argument, soit son instance associée à l&rsquo;objet passé en argument, et <code>onChange</code> indique quoi faire lors d&rsquo;un changement d&rsquo;état (ou de valeur) de l&rsquo;objet référé par le slot. À l&rsquo;utilisation :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-io" data-lang="io"><span style="display:flex;"><span>Employer <span style="color:#f92672">=</span> Object <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>  slots <span style="color:#f92672">:=</span> <span style="color:#f92672">[</span> <span style="color:#960050;background-color:#1e0010">$</span>employees <span style="color:#f92672">],</span>
+</span></span><span style="display:flex;"><span>  initialize <span style="color:#f92672">:=</span> <span style="color:#f92672">()</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    self employees <span style="color:#f92672">=</span> ManyToOneSlot<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">$</span>employer<span style="color:#f92672">,</span> <span style="color:#960050;background-color:#1e0010">$</span>Employee<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    self
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Employee <span style="color:#f92672">=</span> Object <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>  slots <span style="color:#f92672">:=</span> <span style="color:#f92672">[</span> <span style="color:#960050;background-color:#1e0010">$</span>employer <span style="color:#f92672">],</span>
+</span></span><span style="display:flex;"><span>  initialize <span style="color:#f92672">:=</span> <span style="color:#f92672">()</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    self employer <span style="color:#f92672">=</span> OneToMany<span style="color:#f92672">(</span><span style="color:#960050;background-color:#1e0010">$</span>employees<span style="color:#f92672">,</span> <span style="color:#960050;background-color:#1e0010">$</span>Employer<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>De la même façon, il est alors possible de définir des slots dédiés à la persistance ou encore de combiner les slots entre eux pour réaliser des traitements transverses. Ceci et le fait d&rsquo;ajouter du comportement aux slots ouvrent la porte à la méta-programmation sans commune mesure avec les autres concepts. Ce que permettent l&rsquo;AOP, les annotations, certains usages des mixins et des traits, peuvent tous être réalisés par les slots et ceci d&rsquo;une manière uniforme et cohérente avec les concepts de base du langage.</p>
+<p>Ce petit billet vous a donné un petite présentation du concept de <em>slot</em>, illustrée avec un pseudo-langage. J&rsquo;espère qu&rsquo;il vous aura donné un aperçu de la puissance et de l&rsquo;expressivité qui se cache derrière ce simple concept. Si vous souhaitez vous amuser avec les slots, je vous recommande d&rsquo;essayer avec le langage Io qui est, selon moi, le plus simple à explorer.</p>
+
+      </article>
+    </div>
+  </div>
+
+  
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1">
+      <hr class="m-0"/>
+    </div>
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-2">
+      
+      <div class="blog-tags">
+        
+        <a href="http://localhost:1313/tags/programmation/">programmation</a>
+        
+        <a href="http://localhost:1313/tags/m%C3%A9ta-programmation/">méta-programmation</a>
+        
+        <a href="http://localhost:1313/tags/slot/">slot</a>
+        
+      </div>
+      
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+      
+    </div>
+
+    
+
+    <div class="col-lg-8 offset-lg-2 col-md-12 offset-md-1 pt-4">
+      
+      <ul class="list-group list-group-horizontal" style="flex-direction: row">
+        
+        <li class="list-group-item b-0 p-0">
+
+          <a type="button" class="btn btn-dark" role="button" href="http://localhost:1313/post/une_histoire_de_slots/"
+            data-toggle="tooltip" data-placement="top" title="Une histoire de slots">&larr;
+            Previous Post</a>
+        </li>
+        
+
+
+        
+      </ul>
+      
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+    </div>
+  </div>
+  
+</div>
+
+<div class="">
+  
+  
+
+  
+
+</div>
+
+    
+
+
+<footer>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <ul
+          class="list-inline list-group list-group-horizontal text-center footer-links d-flex justify-content-center flex-row">
+
+          
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <p class="credits copyright text-muted">
+          
+          
+          Miguel Moquillon
+          
+          
+
+          &nbsp;&bull;&nbsp;&copy;
+          
+          2012 - 2024
+          
+
+          
+          &nbsp;&bull;&nbsp;
+          <a href="http://localhost:1313/">points de vue d&#39;un codeur</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          Powered by <a href="https://gohugo.io">Hugo</a> & <a href="https://github.com/binokochumolvarghese/lightbi-hugo">Lightbi.</a>&nbsp; Made with ❤ by <a href="https://binovarghese.com">Bino</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer><script src="http://localhost:1313/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="http://localhost:1313/js/highlight.min.js"></script>
+<script> hljs.initHighlightingOnLoad(); </script>
+<script> $(document).ready(function () { $("pre.chroma").css("padding", "0"); }); </script>
+    
+  </body>
+</html>
+

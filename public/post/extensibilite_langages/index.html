@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>L&#39;extensibilité dans différents langages - points de vue d&#39;un codeur</title>
+<meta name="description" content="Illustration en Haskell et Java de ce que sont les Functors, les Applicatives, et les Monads">
+
+<meta name="author" content="Miguel Moquillon"><script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "points de vue d\u0027un codeur",
+    
+    "url": "http:\/\/localhost:1313\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "http:\/\/localhost:1313\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "http:\/\/localhost:1313\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "http:\/\/localhost:1313\/post\/extensibilite_langages\/",
+          "name": "L\u0027extensibilité dans différents langages"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : "map[name:Miguel Moquillon]"
+  },
+  "headline": "L\u0027extensibilité dans différents langages",
+  "description" : "Illustration en Haskell et Java de ce que sont les Functors, les Applicatives, et les Monads",
+  "inLanguage" : "fr",
+  "wordCount":  1892 ,
+  "datePublished" : "2018-04-27T00:00:00",
+  "dateModified" : "2018-04-27T00:00:00",
+  "image" : "http:\/\/localhost:1313\/",
+  "keywords" : [ "Haskell, Java, Smalltalk, programmation fonctionnelle, programmation impérative, POO" ],
+  "mainEntityOfPage" : "http:\/\/localhost:1313\/post\/extensibilite_langages\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "http:\/\/localhost:1313\/",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "http:\/\/localhost:1313\/",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+<meta property="og:title" content="L&#39;extensibilité dans différents langages" />
+<meta property="og:description" content="Illustration en Haskell et Java de ce que sont les Functors, les Applicatives, et les Monads">
+<meta property="og:image" content="http://localhost:1313/img/post/modularity.jpg" />
+<meta property="og:url" content="http://localhost:1313/post/extensibilite_langages/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="points de vue d&#39;un codeur" />
+<link rel="apple-touch-icon" sizes="180x180" href=" http://localhost:1313/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon/favicon-16x16.png">
+
+
+<meta name="generator" content="Hugo 0.136.4">
+<link rel="alternate" href="http://localhost:1313/index.xml" type="application/rss+xml" title="points de vue d&#39;un codeur">
+<script src="http://localhost:1313/js/dark-mode.js"></script><script src="http://localhost:1313/vendor/lunr/lunr.min.js"></script><script src="http://localhost:1313/vendor/lunr/lunr.stemmer.support.js"></script>
+        <script src="http://localhost:1313/vendor/lunr/lunr.fr.js"></script><script src="http://localhost:1313/js/lunr-search.js" data-index="/search.json"></script><link rel="stylesheet" href="/style.min.css">
+<meta name="author" content="Miguel Moquillon">
+<link rel="stylesheet" href="/css/main.css">
+<script>setTheme('light');</script>
+
+
+
+
+
+ 
+
+<link href="/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+
+<script  src="http://localhost:1313/vendor/glightbox/js/glightbox.min.js"></script>
+ 
+  </head>
+  <body>
+    
+<div class="container fixed-top mw-100">
+  <div class="row justify-content-center">
+    <div class="col-sm-12 col-md-12 col-lg-10 col-xl-10">
+
+      <nav class="navbar navbar-expand-lg navbar-light fixed-top p-0">
+        <div class="container">
+
+          <a class="navbar-brand fw-bold" href="http://localhost:1313/">points de vue d&#39;un codeur</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav mb-2 mb-lg-0 align-items-baseline">
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link  active " title="Billets"
+                  href="/post/"> Billets</a>
+              </li>
+
+              
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link " title="Tags"
+                  href="/tags/"> Tags</a>
+              </li>
+
+              
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link " title="A Propos"
+                  href="/about/"> A Propos</a>
+              </li>
+
+              
+              
+
+
+                
+            
+
+            
+              <li class="nav-item nav-link">
+                <a id="dark-mode-toggle" class="bi bi-moon-stars" role="button"></a>
+              </li>
+
+              
+              
+              <li class="nav-item search-item">
+                <form id="search" class="search" role="search">
+                  <label for="search-input" class="bi bi-search search-icon"></label>
+                  <input type="search" id="search-input" class="search-input">
+                </form>
+              </li>
+              
+            </ul>
+
+            
+            <template id="search-heading" hidden data-results-none=""
+              data-results-one=""
+              data-results-many="">
+              <div class="row">
+                <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+                  <h1 id="search-title" class="search-title"></h1>
+                </div>
+              </div>
+            </template>
+
+            <template id="search-result" hidden>
+              <div class="row">
+                <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+                  <article class="content post">
+                    <h2><a class="summary-title-link"></a></h2>
+                    <div class="post-entry"></div>
+                    <div class="read-more-section">
+                      <h6 class="text-muted link-underline">
+                        <a class="read-more-link">
+                          Voir plus
+                          <i class="bi bi-arrow-right"></i>
+                        </a>
+                      </h6>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </template>
+            
+          </div>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+</div>
+    
+
+
+
+
+
+
+
+
+
+<header class="header-section ">
+
+  <div class="intro-header no-img mt-10">
+    <div class="container">
+      <div class="row justify-content-center">
+        
+        <div class="col-sm-12 col-md-12 col-lg-8 col-xl-8">
+          
+
+          
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            
+
+            <div class="post-heading">
+              
+
+              
+
+              
+              <h1 class="fw-semibold display-5 lh-1 mb-3"> 
+                L&#39;extensibilité dans différents langages
+                
+              </h1>
+              
+              
+
+              
+
+              
+              
+              <span class="post-meta">
+  <div class="row post-meta text-muted">
+    <div class="col-sm-12 col-md-6 px-0">
+
+      
+
+  
+
+  &nbsp;27 avril 2018
+
+  
+  
+  
+  
+
+  
+    &nbsp;|&nbsp;<i class="bi bi-clock"></i>&nbsp;9&nbsp;minutes
+  
+
+  
+</div>
+
+  
+</div>
+</span>
+
+
+              
+              
+            </div>
+          </div>
+          
+        </div>
+        
+        
+      </div>
+      
+    </div>
+  </div>
+</header>
+
+
+
+    
+<div class="container" role="main">
+  <div class="row">
+
+    
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+      <div class="card-image card-image-blog p-0">
+        
+        
+          
+            <img src="/img/post/modularity.jpg" alt="/img/post/modularity.jpg" class="card-img-bottom rounded img-fluid lazyload">
+          
+        
+
+
+        
+      </div>
+    </div>
+    
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+      <article role="main" class="blog-post">
+        <p>Il arrive fréquemment qu&rsquo;avec l&rsquo;évolution des besoins dans le temps, les objets métiers qui ont été définis auparavant nécessitent d&rsquo;être étendus par l&rsquo;ajout de nouvelles fonctionnalités. Selon la nature des langages de programmation, mais aussi selon les caractéristiques propres aux langages, les méthodes d&rsquo;extension varient et peuvent être plus ou moins aisées à mettre en œuvre, en particulier lorsque les extensions sont fournies dans des modules (paquetages, bibliothèques, &hellip;) à part et que l&rsquo;existant ne doit pas être impacté par ces ajouts (ou du moins le minimum possible).</p>
+<p>Dans ce petit billet, je voudrais vous présenter certaines d&rsquo;entre elles, et en particulier dans le contexte présenté ci-dessus, et ceci avec trois langages de programmations différents : Java, un langage impératif (orienté classe), Smalltalk, un des rares langages qui soit vraiment orienté objet, et Haskell, un langage fonctionnel.</p>
+<p>Pour illustrer les différentes techniques d&rsquo;extensibilité, je vous propose un exemple simple de gestion des utilisateurs. Celui-ci s&rsquo;articule autour du type <code>User</code> et des opérations classiques liées à son profil et à son authentification. Par exemple, en Java :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">User</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> Identifier id;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">final</span> String firstName;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> String lastName;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> Credentials credentials <span style="color:#f92672">=</span> <span style="color:#66d9ef">null</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">protected</span> <span style="color:#a6e22e">User</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// for the persistence engine</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#a6e22e">User</span>(<span style="color:#66d9ef">final</span> String firstName, <span style="color:#66d9ef">final</span> String lastName) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">firstName</span> <span style="color:#f92672">=</span> firstName;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">lastName</span> <span style="color:#f92672">=</span> lastName;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">credentials</span> <span style="color:#f92672">=</span> Credentials.<span style="color:#a6e22e">none</span>();
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> String <span style="color:#a6e22e">getFirstName</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">firstName</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> String <span style="color:#a6e22e">getLastName</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">lastName</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> String <span style="color:#a6e22e">getFullName</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">firstName</span> <span style="color:#f92672">+</span> <span style="color:#e6db74">&#39; &#39;</span> <span style="color:#f92672">+</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">lastName</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">setLastName</span>(<span style="color:#66d9ef">final</span> String newLastName) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">lastName</span> <span style="color:#f92672">=</span> newLastName
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">setCredentials</span>(<span style="color:#66d9ef">final</span> Credentials newCredentials) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">credentials</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> Credentials(newCredentials);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">authenticate</span>(<span style="color:#66d9ef">final</span> Credentials auth) <span style="color:#66d9ef">throws</span> AuthenticationException {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">credentials</span>.<span style="color:#a6e22e">check</span>(auth);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Nous omettons dans notre exemple, pour plus de clarté, tout ce qui est en rapport avec la persistance.</p>
+<p>Smalltalk est plus qu&rsquo;un langage. C&rsquo;est avant tout un environnement de développement et d&rsquo;exécution interactif virtuel complet. La programmation se fait essentiellement via ses outils (en l&rsquo;occurrence le navigateur de classes et le débogueur) et celle-ci n&rsquo;est pas structurée autour de fichiers comme avec les autres langages. Tout est maintenu dans une image de machine virtuelle (à l&rsquo;image des VM VMWare ou VirtualBox) . Aussi, pour plus clarté, dans ce qui suit, j&rsquo;adopte la notation en vigueur dans la documentation de code de ce langage :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-smalltalk" data-lang="smalltalk"><span style="display:flex;"><span><span style="color:#a6e22e">Object</span> <span style="color:#a6e22e">subclasses:</span> <span style="color:#e6db74">#User</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">instanceVariableNames:</span><span style="color:#e6db74">&#39;firstName lastName credentials&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">classVariableNames:</span><span style="color:#e6db74">&#39;&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">poolDictionaries:</span><span style="color:#e6db74">&#39;&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">&gt;&gt;</span> <span style="color:#a6e22e">initializeFirstName:</span> aFirstName <span style="color:#a6e22e">lastName:</span> aLastName
+</span></span><span style="display:flex;"><span>  firstName <span style="color:#f92672">:=</span> aFirstName.
+</span></span><span style="display:flex;"><span>  lastName <span style="color:#f92672">:=</span> aLastName
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">class</span> <span style="color:#a6e22e">&gt;&gt;</span> <span style="color:#a6e22e">firstName:</span> aFirstName <span style="color:#a6e22e">lastName:</span> aLastName
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span>user<span style="color:#f92672">|</span> 
+</span></span><span style="display:flex;"><span>  user <span style="color:#f92672">:=</span> self new <span style="color:#a6e22e">initializeFirstName:</span> aFirstName <span style="color:#a6e22e">lastName:</span> aLastName.
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">^</span> user
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">&gt;&gt;</span> <span style="color:#a6e22e">lastName:</span> newLastName
+</span></span><span style="display:flex;"><span>  lastName <span style="color:#f92672">:=</span> newLastName
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">&gt;&gt;</span> lastName 
+</span></span><span style="display:flex;"><span>  <span style="color:#960050;background-color:#1e0010">^</span> <span style="color:#a6e22e">lastName</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">&gt;&gt;</span> fullName 
+</span></span><span style="display:flex;"><span>  <span style="color:#960050;background-color:#1e0010">^</span> <span style="color:#a6e22e">self</span> <span style="color:#a6e22e">firstName,</span> <span style="color:#e6db74">&#39; &#39;</span><span style="color:#a6e22e">,</span> self <span style="color:#a6e22e">lastName</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">&gt;&gt;</span> <span style="color:#a6e22e">credentials:</span> newCredentials
+</span></span><span style="display:flex;"><span>  credentials <span style="color:#f92672">:=</span> newCredentials <span style="color:#a6e22e">copy</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">&gt;&gt;</span> <span style="color:#a6e22e">authenticateWith:</span> inputCredentials
+</span></span><span style="display:flex;"><span>  credentials <span style="color:#a6e22e">check:</span> inputCredentials 
+</span></span></code></pre></div><p>Et pour finir en Haskell :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">data</span> <span style="color:#66d9ef">User</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">User</span> { firstName <span style="color:#f92672">::</span> <span style="color:#66d9ef">String</span>,
+</span></span><span style="display:flex;"><span>                   lastName <span style="color:#f92672">::</span> <span style="color:#66d9ef">String</span>,  
+</span></span><span style="display:flex;"><span>                   credentials <span style="color:#f92672">::</span> <span style="color:#66d9ef">Credentials</span>  
+</span></span><span style="display:flex;"><span>                 } <span style="color:#66d9ef">deriving</span> (<span style="color:#66d9ef">Show</span>)   
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">fullName</span> u <span style="color:#f92672">=</span> firstName u <span style="color:#f92672">++</span> <span style="color:#e6db74">&#39; &#39;</span> <span style="color:#f92672">++</span> lastName u
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">authenticate</span> u c <span style="color:#f92672">=</span> checkCredentials (credentials u) c 
+</span></span></code></pre></div><p>Quelque temps après, il est décidé de rajouter une fonctionnalité de messagerie instantanée et le choix a été de déléguer sa gestion à un service extérieur, l&rsquo;application proposant juste le client. Pour ce faire, il est nécessaire de rajouter à l&rsquo;utilisateur les informations relatives à la messagerie instantanée. Par exemple, avec un service XMPP, à minima le domaine et les crédences propres à la connexion au service Jabber distant. Avec des langages comme Java il existe différentes façon de faire :</p>
+<ul>
+<li>rajouter directement à la classe <code>User</code> les informations nécessaires,</li>
+<li>étendre la classe <code>User</code> par une nouvelle, par exemple <code>ChatUser</code>,</li>
+<li>décorer la classe <code>User</code> par une nouvelle classe ou mieux par un <em>trait</em> pour les langages le supportant (un ensemble transverse de propriétés qui peut être tissé à des objets enfin de les enrichir en comportement) et qui serait propre au service de messagerie instantanée.</li>
+</ul>
+<p>Dans notre contexte, tout ce qui a trait aux utilisateurs est défini dans un module cœur de l&rsquo;application et le service de messagerie instantanée est apporté par autre un module, optionnel. De plus on veut étendre le module cœur par les nouvelles fonctionnalités mais sans à entacher celui-ci. Au regard de ceci, la première solution est à éviter. Reste les deux dernières. La dernière solution est séduisante parce qu&rsquo;elle permet à différents modules de décorer les objets métiers en fonctionnalités additionnelles sans que ceux-ci en aient connaissance. En Java, en général, une classe <em>wrapper</em> est écrite pour ce faire :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ChatUser</span> <span style="color:#66d9ef">extends</span> User { 
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> User wrapped;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> Credentials chatCredentials;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> String chatDomain;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">protected</span> <span style="color:#a6e22e">ChatUser</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// for the persistence engine</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#a6e22e">ChatUser</span>(User user) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">wrapped</span> <span style="color:#f92672">=</span> user;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> ChatUser <span style="color:#a6e22e">decorate</span>(<span style="color:#66d9ef">final</span> User user) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">new</span> ChatUser(user);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> Credentials <span style="color:#a6e22e">getChatCredentials</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">chatCredentials</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">setChatCredentials</span>(<span style="color:#66d9ef">final</span> Credentials credentials) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">chatCredentials</span> <span style="color:#f92672">=</span> credentials;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> String <span style="color:#a6e22e">getChatDomain</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">chatDomain</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">setChatDomain</span>(<span style="color:#66d9ef">final</span> String domain) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">chatDomain</span> <span style="color:#f92672">=</span> domain;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Dans notre exemple, la décoration a lieu à l&rsquo;instanciation via une méthode statique ; ceci laisse l&rsquo;opportunité d&rsquo;ajouter des choses supplémentaires dedans, comme par exemple le chargement à partir de la source de données des informations relatives à la messagerie instantanée pour l&rsquo;utilisateur à décorer. Les autres méthodes héritées de la classe <code>User</code> délèguent leurs appels aux méthodes correspondantes de l&rsquo;objet encapsulé. Les IDE en général permettent de générer rapidement celles-ci. Comme les nouvelles propriétés ne seront utilisées que par le code du module responsable de la messagerie instantanée, la décoration ne se fera donc que par lui. Là où cette approche est plus délicate à mettre en œuvre est lorsqu&rsquo;il y a plusieurs modules qui décorent chacun l&rsquo;objet métier et que certaines décorations peuvent être transverses et utilisées conjointement par un même code :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>User aUser <span style="color:#f92672">=</span> ...; <span style="color:#75715e">// get in fact a ChatUser decorating the DelegationUser that wraps the User</span>
+</span></span><span style="display:flex;"><span>String fullName <span style="color:#f92672">=</span> aUser.<span style="color:#a6e22e">getFullName</span>(); <span style="color:#75715e">// ok</span>
+</span></span><span style="display:flex;"><span>String chatDomain <span style="color:#f92672">=</span> ((ChatUser)aUser).<span style="color:#a6e22e">getChatDomain</span>(); <span style="color:#75715e">// ok</span>
+</span></span><span style="display:flex;"><span>User delegate <span style="color:#f92672">=</span> ((DeletgationUser)aUser).<span style="color:#a6e22e">getDelegation</span>().<span style="color:#a6e22e">getDelegate</span>(); <span style="color:#75715e">// ooops aUser isn&#39;t a DelegationUser in first place and hence it doesn&#39;t understand this invocation!</span>
+</span></span></code></pre></div><p>On peut s&rsquo;en sortir par différentes approches, par exemple :</p>
+<ul>
+<li>le code utilisateur utilise explicitement chaque décoration de l&rsquo;objet métier, par exemple en décorant à nouveau l&rsquo;objet métier</li>
+<li>on met en place de façon simplifiée un POM (Protocol Object Model) dans lequel on associe à chaque objet métier son modèle, un objet générique. Celui-ci encapsule en fait l&rsquo;objet concret auquel il est associé et fait appel à la rétrospection pour requêter celui-ci. Avec cette approche, il suffit juste de demander au modèle telle propriété de décoration ; on passe donc d&rsquo;une approche de programmation statique à une approche dynamique avec les problèmes que ça peut soulever dans un langage à typage statique.</li>
+</ul>
+<p>Avec Smalltalk, les choses sont beaucoup plus simples. La solution la plus directe est d&rsquo;enrichir indirectement l&rsquo;objet métier, chose que l&rsquo;on peut faire aussi en Ruby, en Groovy, et même en Kotlin. Toutefois, en Smalltalk, non seulement chaque module peut enrichir les objets d&rsquo;autres modules (et ceux du langage), mais on peut aussi savoir qui a rajouté quoi. Avec notre notation, ça donnerai ceci :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-smalltalk" data-lang="smalltalk"><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">addInstVarNamed:</span> <span style="color:#e6db74">&#39;chatDomain chatCredentials&#39;</span>.
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">&gt;&gt;</span> chatDomain
+</span></span><span style="display:flex;"><span>  <span style="color:#960050;background-color:#1e0010">^</span> <span style="color:#a6e22e">chatDomain</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">&gt;&gt;</span> <span style="color:#a6e22e">chatDomain:</span> domain
+</span></span><span style="display:flex;"><span>  chatDomain <span style="color:#f92672">:=</span> domain
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">&gt;&gt;</span> chatCredentials
+</span></span><span style="display:flex;"><span>  <span style="color:#960050;background-color:#1e0010">^</span> <span style="color:#a6e22e">chatCredentials</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">&gt;&gt;</span> <span style="color:#a6e22e">chatCredentials:</span> newCredentials
+</span></span><span style="display:flex;"><span>  chatCredentials <span style="color:#f92672">:=</span> newCredentials
+</span></span></code></pre></div><p>Cette solution a l&rsquo;avantage de répondre de façon simple au cas de décorations transverses et utilisées conjointement par un même code. Une autre solution serait, par ce même mécanisme, d&rsquo;ajouter comme variable d&rsquo;instance dans la classe <code>User</code> l&rsquo;objet qui rassemble les propriétés à enrichir, par exemple un objet <code>ChatProfile</code>, et d&rsquo;utiliser le mécanisme interne de délégation de Smalltalk pour rediriger les envois de messages non compris par <code>User</code> à ses délégués (en l&rsquo;occurrence <code>ChatProfile</code>) ; ceci se fait simplement en surchargeant la méthode <code>doesNotUnderstand:</code> dont un exemple est donné ci-dessous :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-smalltalk" data-lang="smalltalk"><span style="display:flex;"><span><span style="color:#a6e22e">User</span> <span style="color:#a6e22e">&gt;&gt;</span> <span style="color:#a6e22e">doesNotUnderstand:</span> aMessage
+</span></span><span style="display:flex;"><span>	<span style="color:#f92672">|</span>return<span style="color:#f92672">|</span>
+</span></span><span style="display:flex;"><span>	return <span style="color:#f92672">:=</span> aMessage <span style="color:#a6e22e">sendTo:</span> chatProfile.
+</span></span><span style="display:flex;"><span>	<span style="color:#f92672">^</span> (return <span style="color:#a6e22e">class</span> <span style="color:#a6e22e">=</span> <span style="color:#a6e22e">ChatProfile</span>) 
+</span></span><span style="display:flex;"><span>		ifTrue: [ <span style="color:#f92672">^</span> self ]
+</span></span><span style="display:flex;"><span>		ifFalse: [ <span style="color:#f92672">^</span> return  ]
+</span></span></code></pre></div><p>Évidemment, nous pouvons rendre le code plus générique en définissant, en lieu et place d&rsquo;une variable d&rsquo;instance <code>chatProfile</code>, une liste de délégués dans laquelle est rajouté par le module de la messagerie instantanée une instance de <code>ChatProfile</code>. Il suffit alors dans l&rsquo;implémentation de <code>doesNotUnderstand:</code> de parcourir l&rsquo;ensemble des délégués pour vérifier si l&rsquo;un d&rsquo;eux sait répondre au message reçu en vue de le lui envoyer. Avec cette approche, on rend l&rsquo;objet métier <code>User</code> fortement extensible en permettant à chaque module de pouvoir ajouter aisément un délégué.</p>
+<p>Pour finir, voyons comment faire en Haskell. La solution la plus simple est de définir directement les fonctions qui permettent d&rsquo;obtenir les informations additionnelles à un utilisateur dans le module correspondant à la nouvelle fonctionnalité. En effet, dans l&rsquo;approche fonctionnelle, les fonctions sont les briques de base de la composition. Par exemple, de façon simplifiée :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">module</span> MyApp.Chat(chatCredentials, chatDomain) <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> MyApp.Core.User
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> MyApp.Core.Security
+</span></span><span style="display:flex;"><span><span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">data</span> <span style="color:#66d9ef">ChatInfo</span> <span style="color:#f92672">=</span> { domain <span style="color:#f92672">::</span> <span style="color:#66d9ef">String</span>,
+</span></span><span style="display:flex;"><span>                  credentials <span style="color:#f92672">::</span> <span style="color:#66d9ef">Credentials</span> }
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">deriving</span> (<span style="color:#66d9ef">Show</span>, <span style="color:#66d9ef">Read</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">loadChatInfo</span> u <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">chatCredentials</span> user <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> c <span style="color:#f92672">&lt;-</span> loadChatInfo user
+</span></span><span style="display:flex;"><span>  return credentials c
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">chatDomain</span> user <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> c <span style="color:#f92672">&lt;-</span> loadChatInfo user
+</span></span><span style="display:flex;"><span>  return domain c 
+</span></span></code></pre></div><p>Toutefois l&rsquo;approche la plus correcte et la plus extensible serait de profiter des types algébriques pour définir l&rsquo;ensemble des propriétés qui sont propre d&rsquo;une part au profil des utilisateurs de l&rsquo;application, et d&rsquo;autre part celles qui sont propre au profil des utilisateurs de la messagerie instantanée, sachant qu&rsquo;il existe un lien entre un compte utilisateur et celui de la messagerie instantanée. Une solution pourrait être celle-ci :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">module</span> MyApp.Core.User (
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">Profile</span>(<span style="color:#f92672">..</span>),
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">User</span>(<span style="color:#f92672">..</span>)
+</span></span><span style="display:flex;"><span>) <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> MyApp.Core.Security
+</span></span><span style="display:flex;"><span><span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#66d9ef">Profile</span> a <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>  firstName <span style="color:#f92672">::</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">String</span>
+</span></span><span style="display:flex;"><span>  lastName  <span style="color:#f92672">::</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">String</span>
+</span></span><span style="display:flex;"><span>  fullName  <span style="color:#f92672">::</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">String</span>
+</span></span><span style="display:flex;"><span>  credentials <span style="color:#f92672">::</span> a <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Credentials</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">data</span> <span style="color:#66d9ef">User</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">User</span> <span style="color:#66d9ef">String</span> <span style="color:#66d9ef">String</span> <span style="color:#66d9ef">Credentials</span> <span style="color:#66d9ef">deriving</span> (<span style="color:#66d9ef">Show</span>, <span style="color:#66d9ef">Read</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">instance</span> <span style="color:#66d9ef">Profile</span> <span style="color:#66d9ef">User</span> <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>  firstName (<span style="color:#66d9ef">User</span> f <span style="color:#66d9ef">_</span> <span style="color:#66d9ef">_</span>) <span style="color:#f92672">=</span> f
+</span></span><span style="display:flex;"><span>  lastName (<span style="color:#66d9ef">User</span> <span style="color:#66d9ef">_</span> l <span style="color:#66d9ef">_</span>)  <span style="color:#f92672">=</span> l
+</span></span><span style="display:flex;"><span>  fullName (<span style="color:#66d9ef">User</span> f l <span style="color:#66d9ef">_</span>) <span style="color:#f92672">=</span> f <span style="color:#f92672">++</span> <span style="color:#e6db74">&#34; &#34;</span> <span style="color:#f92672">++</span> l
+</span></span><span style="display:flex;"><span>  credentials (<span style="color:#66d9ef">User</span> <span style="color:#66d9ef">_</span> <span style="color:#66d9ef">_</span> c) <span style="color:#f92672">=</span> c
+</span></span></code></pre></div><p>et</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">module</span> MyApp.Chat (
+</span></span><span style="display:flex;"><span> <span style="color:#66d9ef">ChatUser</span>(<span style="color:#f92672">..</span>),
+</span></span><span style="display:flex;"><span> <span style="color:#66d9ef">ChatProfile</span>(<span style="color:#f92672">..</span>)
+</span></span><span style="display:flex;"><span>) <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> MyApp.Core.User
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> MyApp.Core.Security
+</span></span><span style="display:flex;"><span><span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#66d9ef">Profile</span> c <span style="color:#f92672">=&gt;</span> <span style="color:#66d9ef">ChatProfile</span> c <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span> chatDomain <span style="color:#f92672">::</span> c <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">String</span>
+</span></span><span style="display:flex;"><span> chatCredentials <span style="color:#f92672">::</span> c <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Credentials</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">data</span> <span style="color:#66d9ef">ChatUser</span> u <span style="color:#f92672">=</span> <span style="color:#66d9ef">ChatUser</span> u <span style="color:#66d9ef">String</span> <span style="color:#66d9ef">Credentials</span> <span style="color:#66d9ef">deriving</span> (<span style="color:#66d9ef">Show</span>, <span style="color:#66d9ef">Read</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">instance</span> <span style="color:#66d9ef">Profile</span> u <span style="color:#f92672">=&gt;</span> <span style="color:#66d9ef">Profile</span> (<span style="color:#66d9ef">ChatUser</span> u) <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span> firstName (<span style="color:#66d9ef">ChatUser</span> u <span style="color:#66d9ef">_</span> <span style="color:#66d9ef">_</span>) <span style="color:#f92672">=</span> firstName u
+</span></span><span style="display:flex;"><span> lastName (<span style="color:#66d9ef">ChatUser</span> u <span style="color:#66d9ef">_</span> <span style="color:#66d9ef">_</span>) <span style="color:#f92672">=</span> lastName u
+</span></span><span style="display:flex;"><span> fullName (<span style="color:#66d9ef">ChatUser</span> u <span style="color:#66d9ef">_</span> <span style="color:#66d9ef">_</span>) <span style="color:#f92672">=</span> fullName u 
+</span></span><span style="display:flex;"><span> credentials (<span style="color:#66d9ef">ChatUser</span> u <span style="color:#66d9ef">_</span> <span style="color:#66d9ef">_</span>) <span style="color:#f92672">=</span> credentials u
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">instance</span> <span style="color:#66d9ef">Profile</span> u <span style="color:#f92672">=&gt;</span> <span style="color:#66d9ef">ChatProfile</span> (<span style="color:#66d9ef">ChatUser</span> u) <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span> chatDomain (<span style="color:#66d9ef">ChatUser</span> <span style="color:#66d9ef">_</span> domain <span style="color:#66d9ef">_</span>) <span style="color:#f92672">=</span> domain
+</span></span><span style="display:flex;"><span> chatCredentials (<span style="color:#66d9ef">ChatUser</span> <span style="color:#66d9ef">_</span> <span style="color:#66d9ef">_</span> credentials) <span style="color:#f92672">=</span> credentials
+</span></span></code></pre></div><p>Ceci nécessite évidemment de devoir réécrire le module des utilisateurs si cette approche n&rsquo;a pas été initialement adoptée. Mais cette réécriture vaut le coup car, ensuite, les profils utilisateurs pourront être enrichis par des modules extérieurs sans nécessiter de modification des modules cœurs. De plus, en général, dans une application en Haskell, l&rsquo;approche de modélisation des fonctions métiers par les types algébriques est couramment utilisée.</p>
+<p>Ce petit billet est terminé et j&rsquo;espère que vous aurez apprécié celui-ci. Ce dernier vous donne d&rsquo;un simple regard les techniques usuelles d&rsquo;extensibilité de l&rsquo;existant dans différents langages et la facilité avec laquelle celles-ci peuvent se faire selon, non seulement la nature du langage, mais aussi le paradigme de programmation sous-jacent.
+​</p>
+
+      </article>
+    </div>
+  </div>
+
+  
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1">
+      <hr class="m-0"/>
+    </div>
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-2">
+      
+      <div class="blog-tags">
+        
+        <a href="http://localhost:1313/tags/haskell/">Haskell</a>
+        
+        <a href="http://localhost:1313/tags/java/">Java</a>
+        
+        <a href="http://localhost:1313/tags/smalltalk/">Smalltalk</a>
+        
+        <a href="http://localhost:1313/tags/programmation-fonctionnelle/">programmation fonctionnelle</a>
+        
+        <a href="http://localhost:1313/tags/programmation-imp%C3%A9rative/">programmation impérative</a>
+        
+        <a href="http://localhost:1313/tags/poo/">POO</a>
+        
+      </div>
+      
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+      
+    </div>
+
+    
+
+    <div class="col-lg-8 offset-lg-2 col-md-12 offset-md-1 pt-4">
+      
+      <ul class="list-group list-group-horizontal" style="flex-direction: row">
+        
+        <li class="list-group-item b-0 p-0">
+
+          <a type="button" class="btn btn-dark" role="button" href="http://localhost:1313/post/functor_applicative_monad/"
+            data-toggle="tooltip" data-placement="top" title="Foncteurs, Foncteurs Applicatifs et Monades">&larr;
+            Billet précédent</a>
+        </li>
+        
+
+
+        
+      </ul>
+      
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+    </div>
+  </div>
+  
+</div>
+
+<div class="">
+  
+  
+
+  
+  
+  
+  <div class="disqus-comments">
+    <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "miguel-moquillon-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+  </div>
+  
+  
+  
+
+</div>
+
+    
+
+
+<footer>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <ul
+          class="list-inline list-group list-group-horizontal text-center footer-links d-flex justify-content-center flex-row">
+
+          
+          
+          <li>
+            <a href="" title="RSS">
+              <span class="mx-2">
+                <i class="bi bi-rss"></i>
+              </span>
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <p class="credits copyright text-muted">
+          
+          
+          Miguel Moquillon
+          
+          
+
+          &nbsp;&bull;&nbsp;&copy;
+          
+          2012 - 2024
+          
+
+          
+          &nbsp;&bull;&nbsp;
+          <a href="http://localhost:1313/">points de vue d&#39;un codeur</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          Généré avec <a href="https://gohugo.io">Hugo</a> & <a href="https://github.com/binokochumolvarghese/lightbi-hugo">Lightbi.</a>&nbsp; Made with ❤ by <a href="https://binovarghese.com">Bino</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer><script src="http://localhost:1313/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script> hljs.highlightAll(); </script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre.chroma").forEach(function (element) {
+      element.style.padding = "0";
+    });
+  });
+</script>
+    
+  </body>
+</html>
+

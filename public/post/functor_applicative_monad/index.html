@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="fr" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Foncteurs, Foncteurs Applicatifs et Monades - points de vue d&#39;un codeur</title>
+<meta name="description" content="Illustration en Haskell et Java de ce que sont les Functors, les Applicatives, et les Monads">
+
+<meta name="author" content="Miguel Moquillon"><script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "points de vue d\u0027un codeur",
+    
+    "url": "http:\/\/localhost:1313\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "http:\/\/localhost:1313\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "http:\/\/localhost:1313\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "http:\/\/localhost:1313\/post\/functor_applicative_monad\/",
+          "name": "Foncteurs, foncteurs applicatifs et monades"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : "map[name:Miguel Moquillon]"
+  },
+  "headline": "Foncteurs, Foncteurs Applicatifs et Monades",
+  "description" : "Illustration en Haskell et Java de ce que sont les Functors, les Applicatives, et les Monads",
+  "inLanguage" : "fr",
+  "wordCount":  4817 ,
+  "datePublished" : "2018-01-21T00:00:00",
+  "dateModified" : "2018-01-21T00:00:00",
+  "image" : "http:\/\/localhost:1313\/",
+  "keywords" : [ "Functor, Applicative, Monad, Haskell, Java, programmation fonctionnelle" ],
+  "mainEntityOfPage" : "http:\/\/localhost:1313\/post\/functor_applicative_monad\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "http:\/\/localhost:1313\/",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "http:\/\/localhost:1313\/",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+<meta property="og:title" content="Foncteurs, Foncteurs Applicatifs et Monades" />
+<meta property="og:description" content="Illustration en Haskell et Java de ce que sont les Functors, les Applicatives, et les Monads">
+<meta property="og:image" content="http://localhost:1313/img/post/functor_applicative_monad.png" />
+<meta property="og:url" content="http://localhost:1313/post/functor_applicative_monad/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="points de vue d&#39;un codeur" />
+<link rel="apple-touch-icon" sizes="180x180" href=" http://localhost:1313/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon/favicon-16x16.png">
+
+
+<meta name="generator" content="Hugo 0.136.4">
+<link rel="alternate" href="http://localhost:1313/index.xml" type="application/rss+xml" title="points de vue d&#39;un codeur">
+<script src="http://localhost:1313/js/dark-mode.js"></script><script src="http://localhost:1313/vendor/lunr/lunr.min.js"></script><script src="http://localhost:1313/vendor/lunr/lunr.stemmer.support.js"></script>
+        <script src="http://localhost:1313/vendor/lunr/lunr.fr.js"></script><script src="http://localhost:1313/js/lunr-search.js" data-index="/search.json"></script><link rel="stylesheet" href="/style.min.css">
+<meta name="author" content="Miguel Moquillon">
+<link rel="stylesheet" href="/css/main.css">
+<script>setTheme('light');</script>
+
+
+
+
+
+ 
+
+<link href="/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+
+<script  src="http://localhost:1313/vendor/glightbox/js/glightbox.min.js"></script>
+ 
+  </head>
+  <body>
+    
+<div class="container fixed-top mw-100">
+  <div class="row justify-content-center">
+    <div class="col-sm-12 col-md-12 col-lg-10 col-xl-10">
+
+      <nav class="navbar navbar-expand-lg navbar-light fixed-top p-0">
+        <div class="container">
+
+          <a class="navbar-brand fw-bold" href="http://localhost:1313/">points de vue d&#39;un codeur</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav mb-2 mb-lg-0 align-items-baseline">
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link  active " title="Billets"
+                  href="/post/"> Billets</a>
+              </li>
+
+              
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link " title="Tags"
+                  href="/tags/"> Tags</a>
+              </li>
+
+              
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link " title="A Propos"
+                  href="/about/"> A Propos</a>
+              </li>
+
+              
+              
+
+
+                
+            
+
+            
+              <li class="nav-item nav-link">
+                <a id="dark-mode-toggle" class="bi bi-moon-stars" role="button"></a>
+              </li>
+
+              
+              
+              <li class="nav-item search-item">
+                <form id="search" class="search" role="search">
+                  <label for="search-input" class="bi bi-search search-icon"></label>
+                  <input type="search" id="search-input" class="search-input">
+                </form>
+              </li>
+              
+            </ul>
+
+            
+            <template id="search-heading" hidden data-results-none=""
+              data-results-one=""
+              data-results-many="">
+              <div class="row">
+                <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+                  <h1 id="search-title" class="search-title"></h1>
+                </div>
+              </div>
+            </template>
+
+            <template id="search-result" hidden>
+              <div class="row">
+                <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+                  <article class="content post">
+                    <h2><a class="summary-title-link"></a></h2>
+                    <div class="post-entry"></div>
+                    <div class="read-more-section">
+                      <h6 class="text-muted link-underline">
+                        <a class="read-more-link">
+                          Voir plus
+                          <i class="bi bi-arrow-right"></i>
+                        </a>
+                      </h6>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </template>
+            
+          </div>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+</div>
+    
+
+
+
+
+
+
+
+
+
+<header class="header-section ">
+
+  <div class="intro-header no-img mt-10">
+    <div class="container">
+      <div class="row justify-content-center">
+        
+        <div class="col-sm-12 col-md-12 col-lg-8 col-xl-8">
+          
+
+          
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            
+
+            <div class="post-heading">
+              
+
+              
+
+              
+              <h1 class="fw-semibold display-5 lh-1 mb-3"> 
+                Foncteurs, Foncteurs Applicatifs et Monades
+                
+              </h1>
+              
+              
+
+              
+
+              
+              
+              <span class="post-meta">
+  <div class="row post-meta text-muted">
+    <div class="col-sm-12 col-md-6 px-0">
+
+      
+
+  
+
+  &nbsp;21 janvier 2018
+
+  
+  
+  
+  
+
+</div>
+
+<div class="col-sm-12 col-md-6 text-sm-start text-md-end px-0">
+
+  
+    &nbsp;|&nbsp;<i class="bi bi-clock"></i>&nbsp;23&nbsp;minutes
+  
+
+  
+</div>
+
+  
+</div>
+</span>
+
+
+              
+              
+            </div>
+          </div>
+          
+        </div>
+        
+        
+      </div>
+      
+    </div>
+  </div>
+</header>
+
+
+
+    
+<div class="container" role="main">
+  <div class="row">
+
+    
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+      <div class="card-image card-image-blog p-0">
+        
+        
+          
+            <img src="/img/post/functor_applicative_monad.png" alt="/img/post/functor_applicative_monad.png" class="card-img-bottom rounded img-fluid lazyload">
+          
+        
+
+
+        
+      </div>
+    </div>
+    
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+      <article role="main" class="blog-post">
+        <p>Dans ce premier billet de l&rsquo;année 2018, je vais m&rsquo;essayer de vous présenter ce que sont les foncteurs, les foncteurs applicatifs et les monades de façon simple, sans étalage de la théorie mathématique derrière (celle des catégories) dont, de toute manière, je ne maîtrise pas. Bien que ce soient des constructions utilisées dans la programmation fonctionnelle, elles peuvent aussi être utilisées dans d&rsquo;autres approches de programmation et avec d&rsquo;autres langages que ceux fonctionnels. C&rsquo;est pourquoi je présenterai chacun des concepts non seulement avec du code en Haskell mais aussi en Java.</p>
+<p>Tout paradigme de programmation définit des règles de composition, ceci afin de mieux structurer le code, faciliter son écriture et sa maintenance, et pour éviter de lourdes duplications de code. Ces règles permettent de représenter des concepts, des abstractions de plus haut niveau, par la composition de briques logicielles plus techiques ou d&rsquo;abstractions plus faibles. Dans les langages dits impératifs, les règles de composition sont centrées sur les structures de données ; par exemple, l&rsquo;extension de classes ou de modules. Dans le paradigme fonctionnel, l&rsquo;accent est mit sur la composition de fonctions ; l&rsquo;exemple le plus connu est le fameux «f rond g» qui permet d&rsquo;obtenir une nouvelle fonction par connection de deux autres (l&rsquo;entrée d&rsquo;une fonction est connectée à la sortie d&rsquo;une autre). C&rsquo;est probablement la raison principale pour laquelle le nom de <em>fonctionnel</em> est donné à cette approche de programmation.</p>
+<p>Les foncteurs (<em>functors</em>), les foncteurs applicatifs (<em>applicatives</em>) et les monades (<em>monads</em>) ne sont en faits que d&rsquo;autres constructions de composition, d&rsquo;abstraction plus élevées. Elles sont inspirées de la théorie des catégories en Mathématiques, d&rsquo;où leur nom, mais ne nécessitent pas en réalité une connaissance de celle-ci pour pouvoir les utiliser. Elles sont en général définies dans les langages fonctionnels à l&rsquo;aide des types algébriques. Leur objectif est, grosso-modo, de pouvoir chaîner des fonctions par le biais d&rsquo;objets transportant un contexte informationnel ou calculatoire et de conserver celui-ci au travers de cet enchaînement. L&rsquo;illustration la plus connue est le resultat des opérations à effet de bord comme, par exemple, l&rsquo;affichage d&rsquo;un texte à l&rsquo;écran ou l&rsquo;accès à une donnée dans une mémoire transactionnelle.</p>
+<p>Dans ce qui suit, afin d&rsquo;introduire ces différentes constructions, je vous propose un exemple simple de calcul à partir d&rsquo;un nombre que donne l&rsquo;utilisateur. Je ne détaillerai pas le code en Java, celui-ci étant d&rsquo;inspiration impérative, approche que ~95% des programmeurs utilisent. Voici ce que donnerait un tel code en Haskell :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#a6e22e">main</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  putStrLn <span style="color:#e6db74">&#34;Give me an integer&#34;</span>
+</span></span><span style="display:flex;"><span>  intAsStr <span style="color:#f92672">&lt;-</span> getLine
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> int <span style="color:#f92672">=</span> read intAsStr <span style="color:#f92672">::</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex;"><span>  putStrLn <span style="color:#f92672">$</span> show <span style="color:#f92672">$</span> int <span style="color:#f92672">*</span> int
+</span></span></code></pre></div><p>Pour les lecteurs ne connaissant pas Haskell, le symbole <code>$</code> est un raccourcis de la mise en parenthèses de ce qui suit ; il inverse le sens de l&rsquo;évaluation en ce sens qu&rsquo;elle se fait, à la suite du symbole, de droite à gauche. La fonction <code>read</code> ici convertit l&rsquo;entrée de l&rsquo;utilisateur en entier (indiqué par l&rsquo;instruction <code>:: Int</code>) tandis que la fonction <code>show</code> fait l&rsquo;opération inverse (il convertit son argument en une chaîne de caractères). (Nous pouvons toutefois remplacer l&rsquo;instruction <code>putStrLn $ show</code> par la fonction <code>print</code>)</p>
+<p>En Java on aurait ceci :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String<span style="color:#f92672">[]</span> args) {
+</span></span><span style="display:flex;"><span>    System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;Give me an integer&#34;</span>);
+</span></span><span style="display:flex;"><span>    Scanner scanner <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> Scanner(System.<span style="color:#a6e22e">in</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">final</span> <span style="color:#66d9ef">int</span> number <span style="color:#f92672">=</span> scanner.<span style="color:#a6e22e">nextInt</span>();
+</span></span><span style="display:flex;"><span>    System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(number <span style="color:#f92672">*</span> number);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Dans cet exemple, nous multiplions par lui même l&rsquo;entier donné par l&rsquo;utilisateur. Tant que l&rsquo;utilisateur passe un entier tout se passe bien. Mais si jamais celui-ci se trompe et donne, par exemple, des lettres, on aurait aussitôt une exception qui interromprait le programme :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>Give me an integer
+</span></span><span style="display:flex;"><span>e4
+</span></span><span style="display:flex;"><span>simple: Prelude.read: no parse
+</span></span></code></pre></div><p>et avec notre programme en Java :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>Give me an integer
+</span></span><span style="display:flex;"><span>e4
+</span></span><span style="display:flex;"><span>Exception in thread <span style="color:#e6db74">&#34;main&#34;</span> java.util.InputMismatchException
+</span></span><span style="display:flex;"><span>	at java.util.Scanner.throwFor<span style="color:#f92672">(</span>Scanner.java:864<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>	at java.util.Scanner.next<span style="color:#f92672">(</span>Scanner.java:1485<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>	at java.util.Scanner.nextInt<span style="color:#f92672">(</span>Scanner.java:2117<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>	at java.util.Scanner.nextInt<span style="color:#f92672">(</span>Scanner.java:2076<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>	at fr.moquillon.fonctors.Simple.main<span style="color:#f92672">(</span>Simple.java:10<span style="color:#f92672">)</span>
+</span></span></code></pre></div><p>Pour éviter ce comportement indésirable, en général, il suffit de vérifier ce que donne l&rsquo;utilisateur et d&rsquo;agir en conséquence. Ce qui donnerait en Haskell :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#a6e22e">displayResultIfInt</span> i
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> isInt i   <span style="color:#f92672">=</span> print <span style="color:#f92672">$</span> (read i <span style="color:#f92672">::</span><span style="color:#66d9ef">Int</span>) <span style="color:#f92672">*</span> (read i <span style="color:#f92672">::</span> <span style="color:#66d9ef">Int</span>)
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> otherwise <span style="color:#f92672">=</span> putStrLn <span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>    isInt s <span style="color:#f92672">=</span> <span style="color:#66d9ef">case</span> reads s <span style="color:#f92672">::</span> [(<span style="color:#66d9ef">Int</span>, <span style="color:#66d9ef">String</span>)] <span style="color:#66d9ef">of</span>
+</span></span><span style="display:flex;"><span>      [(<span style="color:#66d9ef">_</span>, <span style="color:#e6db74">&#34;&#34;</span>)] <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">_</span>         <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">False</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">main</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  putStrLn <span style="color:#e6db74">&#34;Give me an integer&#34;</span>
+</span></span><span style="display:flex;"><span>  str <span style="color:#f92672">&lt;-</span> getLine
+</span></span><span style="display:flex;"><span>  displayResultIfInt str
+</span></span></code></pre></div><p>et en Java :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">displayResultIfInt</span>(<span style="color:#66d9ef">final</span> Scanner reader) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (reader.<span style="color:#a6e22e">hasNextInt</span>()) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">int</span> i <span style="color:#f92672">=</span> reader.<span style="color:#a6e22e">nextInt</span>();
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(i <span style="color:#f92672">*</span> i);
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String args<span style="color:#f92672">[]</span>) {
+</span></span><span style="display:flex;"><span>    System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;Give me an integer&#34;</span>);
+</span></span><span style="display:flex;"><span>    Scanner scanner <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> Scanner(System.<span style="color:#a6e22e">in</span>);
+</span></span><span style="display:flex;"><span>    displayResultIfInt(scanner);
+</span></span><span style="display:flex;"><span>  }
+</span></span></code></pre></div><p>Pour rester simple, le programme ne fait que sortir un message d&rsquo;erreur si l&rsquo;utilisateur donne autre chose qu&rsquo;un entier :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>Give me an integer
+</span></span><span style="display:flex;"><span>e4
+</span></span><span style="display:flex;"><span>You don<span style="color:#960050;background-color:#1e0010">&#39;</span>t give me an integer :-<span style="color:#f92672">(</span>
+</span></span></code></pre></div><p>Toutefois, il y a une autre façon de contrôler les effets de bords indésirables : encapsuler ce que passe l&rsquo;utilisateur dans une boite afin d&rsquo;y contraindre les effets de bords et donc éviter qu&rsquo;elles se répandent dans le reste du programme. Pour notre exemple, si l&rsquo;utilisateur donne bien un entier, la boite aura cette valeur, sinon elle sera vide puisque, dans notre cas, on ne fera rien avec. Soit en Haskell :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#a6e22e">readInt</span> i
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> isInt i   <span style="color:#f92672">=</span> <span style="color:#66d9ef">Just</span> (read i <span style="color:#f92672">::</span> <span style="color:#66d9ef">Int</span>)
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> otherwise <span style="color:#f92672">=</span> <span style="color:#66d9ef">Nothing</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>    isInt s <span style="color:#f92672">=</span> <span style="color:#66d9ef">case</span> reads s <span style="color:#f92672">::</span> [(<span style="color:#66d9ef">Int</span>, <span style="color:#66d9ef">String</span>)] <span style="color:#66d9ef">of</span>
+</span></span><span style="display:flex;"><span>      [(<span style="color:#66d9ef">_</span>, <span style="color:#e6db74">&#34;&#34;</span>)] <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">_</span>         <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">False</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">main</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  putStrLn <span style="color:#e6db74">&#34;Give me an integer&#34;</span>
+</span></span><span style="display:flex;"><span>  intAsStr <span style="color:#f92672">&lt;-</span> getLine
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> maybeInt <span style="color:#f92672">=</span> readInt intAsStr
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">case</span> maybeInt <span style="color:#66d9ef">of</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Nothing</span> <span style="color:#f92672">-&gt;</span> putStrLn <span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Just</span> i  <span style="color:#f92672">-&gt;</span> print <span style="color:#f92672">$</span> i <span style="color:#f92672">*</span> i
+</span></span></code></pre></div><p>Ici, on encapsule ce que passe l&rsquo;utilisateur dans un objet Maybe qui peut avoir alors deux contextes distinctes : soit il a rien (<code>Nothing</code>), soit il a juste la valeur donnée par l&rsquo;utilisateur. Voici l&rsquo;équivalent en Java :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> Optional<span style="color:#f92672">&lt;</span>integer<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">readInt</span>(<span style="color:#66d9ef">final</span> Scanner reader) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (reader.<span style="color:#a6e22e">hasNextInt</span>()) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> Optional.<span style="color:#a6e22e">of</span>(reader.<span style="color:#a6e22e">nextInt</span>());
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> Optional.<span style="color:#a6e22e">empty</span>();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String args<span style="color:#f92672">[]</span>) {
+</span></span><span style="display:flex;"><span>    System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;Give me an integer&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">final</span> Optional<span style="color:#f92672">&lt;</span>integer<span style="color:#f92672">&gt;</span> optionalInt <span style="color:#f92672">=</span> readInt(<span style="color:#66d9ef">new</span> Scanner(System.<span style="color:#a6e22e">in</span>));
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (optionalInt.<span style="color:#a6e22e">isPresent</span>()) {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(optionalInt.<span style="color:#a6e22e">get</span>() <span style="color:#f92672">*</span> optionalInt.<span style="color:#a6e22e">get</span>());
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span></code></pre></div><p>Nous remarquons ici que nous avons mieux structuré notre programme. On contraint tout effet de bord dans une boite (<code>Maybe</code> en Haskell, <code>Optional</code> en Java) et on aiguille le contrôle du programme selon l&rsquo;état de cette boite. Avant de poursuivre, il existe en Haskell une fonction qui fait déjà ce que notre <code>readInt</code> accomplit mais de façon plus générique : <code>readMaybe</code></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> Text.Read (<span style="color:#a6e22e">readMaybe</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">main</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  putStrLn <span style="color:#e6db74">&#34;Give me an integer&#34;</span>
+</span></span><span style="display:flex;"><span>  intAsStr <span style="color:#f92672">&lt;-</span> getLine
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> maybeInt <span style="color:#f92672">=</span> readMaybe intAsStr <span style="color:#f92672">::</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">case</span> maybeInt <span style="color:#66d9ef">of</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Nothing</span> <span style="color:#f92672">-&gt;</span> putStrLn <span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Just</span> i  <span style="color:#f92672">-&gt;</span> print <span style="color:#f92672">$</span> i <span style="color:#f92672">*</span> i
+</span></span></code></pre></div><p>Maintenant, structurons un peu plus notre programme en y représentant d&rsquo;une part notre calcul par une fonction spécifique que l&rsquo;on va appeler <code>compute</code> et d&rsquo;autre part le traitement du résultat par une autre fonction (ici <code>display</code>) :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> Text.Read (<span style="color:#a6e22e">readMaybe</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> i <span style="color:#f92672">=</span> i <span style="color:#f92672">*</span> i
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">display</span> result <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">case</span> result <span style="color:#66d9ef">of</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Nothing</span>     <span style="color:#f92672">-&gt;</span> putStrLn <span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Just</span> number <span style="color:#f92672">-&gt;</span> print number
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">main</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  putStrLn <span style="color:#e6db74">&#34;Give me an integer&#34;</span>
+</span></span><span style="display:flex;"><span>  intAsStr <span style="color:#f92672">&lt;-</span> getLine
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> result <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">case</span> (readMaybe intAsStr <span style="color:#f92672">::</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">Int</span>) <span style="color:#66d9ef">of</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">Nothing</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Nothing</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">Just</span> i  <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Just</span> <span style="color:#f92672">$</span> compute i
+</span></span><span style="display:flex;"><span>  display result
+</span></span></code></pre></div><p>et en Java :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> Optional<span style="color:#f92672">&lt;</span>integer<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">readInt</span>(<span style="color:#66d9ef">final</span> Scanner reader) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (reader.<span style="color:#a6e22e">hasNextInt</span>()) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> Optional.<span style="color:#a6e22e">of</span>(reader.<span style="color:#a6e22e">nextInt</span>());
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> Optional.<span style="color:#a6e22e">empty</span>();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">long</span> <span style="color:#a6e22e">compute</span>(<span style="color:#66d9ef">int</span> i) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> i <span style="color:#f92672">*</span> i;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">display</span>(<span style="color:#66d9ef">final</span> Optional<span style="color:#f92672">&lt;</span>Long<span style="color:#f92672">&gt;</span> result) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (result.<span style="color:#a6e22e">isPresent</span>()) {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(result.<span style="color:#a6e22e">get</span>());
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String args<span style="color:#f92672">[]</span>) {
+</span></span><span style="display:flex;"><span>    System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;Give me an integer&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">final</span> Optional<span style="color:#f92672">&lt;</span>Integer<span style="color:#f92672">&gt;</span> optionalInt <span style="color:#f92672">=</span> readInt(<span style="color:#66d9ef">new</span> Scanner(System.<span style="color:#a6e22e">in</span>));
+</span></span><span style="display:flex;"><span>    Optional<span style="color:#f92672">&lt;</span>Long<span style="color:#f92672">&gt;</span> result;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (optionalInt.<span style="color:#a6e22e">isPresent</span>()) {
+</span></span><span style="display:flex;"><span>      result <span style="color:#f92672">=</span> Optional.<span style="color:#a6e22e">of</span>(compute(optionalInt.<span style="color:#a6e22e">get</span>()));
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      result <span style="color:#f92672">=</span> Optional.<span style="color:#a6e22e">empty</span>();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    display(result);
+</span></span><span style="display:flex;"><span>  }
+</span></span></code></pre></div><p>Nous remarquons que le traitement conditionnel de l&rsquo;état de notre boite (<code>Maybe</code> en Haskell et <code>Optional</code> en Java) est dupliqué. Ce serait bien d&rsquo;éviter ceci. En regardant bien le code, nous constatons que le calcul est appliqué que si la boite n&rsquo;est pas vide, sinon la boite vide est retournée à nouveau. Bref cette dernière instruction apparaît bien inutile. Ce qu&rsquo;il faudrait ici est une fonction qui préserve la structure de notre boite. La fonction <code>compute</code> étant dans notre cas une opération métier, elle n&rsquo;a pas à être modifiée pour prendre en compte les particularités de notre code. Il faudrait alors une fonction qui puisse appliquer notre fonction de calcul à la boite même tout en préservant sa structure, sa propre structure de boite : elle retournerait soit une boite vide si celle-ci est vide, soit une boite avec le résultat du calcul. Or, ça tombe bien, il existe une telle fonction aussi bien en Haskell qu&rsquo;en Java (à partir de Java 8) : c&rsquo;est la fonction <code>fmap</code> en Haskell (qui définit aussi son équivalent en l&rsquo;opérateur <code>&lt;$&gt;</code>) :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> Text.Read (<span style="color:#a6e22e">readMaybe</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> i <span style="color:#f92672">=</span> i <span style="color:#f92672">*</span> i
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">display</span> result <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">case</span> result <span style="color:#66d9ef">of</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Nothing</span>     <span style="color:#f92672">-&gt;</span> putStrLn <span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Just</span> number <span style="color:#f92672">-&gt;</span> print number
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">main</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  putStrLn <span style="color:#e6db74">&#34;Give me an integer&#34;</span>
+</span></span><span style="display:flex;"><span>  intAsStr <span style="color:#f92672">&lt;-</span> getLine
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> result <span style="color:#f92672">=</span> fmap compute (readMaybe intAsStr <span style="color:#f92672">::</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">Int</span>)
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">-- ou let result = compute &lt;$&gt; (readMaybe intAsStr :: Maybe Int)</span>
+</span></span><span style="display:flex;"><span>  display result
+</span></span></code></pre></div><p>et c&rsquo;est la méthode <code>map</code> en Java :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> Optional<span style="color:#f92672">&lt;</span>integer<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">readInt</span>(<span style="color:#66d9ef">final</span> Scanner reader) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (reader.<span style="color:#a6e22e">hasNextInt</span>()) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> Optional.<span style="color:#a6e22e">of</span>(reader.<span style="color:#a6e22e">nextInt</span>());
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> Optional.<span style="color:#a6e22e">empty</span>();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">long</span> <span style="color:#a6e22e">compute</span>(<span style="color:#66d9ef">int</span> i) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> i <span style="color:#f92672">*</span> i;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">display</span>(<span style="color:#66d9ef">final</span> Optional<span style="color:#f92672">&lt;</span>Long<span style="color:#f92672">&gt;</span> result) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (result.<span style="color:#a6e22e">isPresent</span>()) {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(result.<span style="color:#a6e22e">get</span>());
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String args<span style="color:#f92672">[]</span>) {
+</span></span><span style="display:flex;"><span>    System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;Give me an integer&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">final</span> Optional<span style="color:#f92672">&lt;</span>Integer<span style="color:#f92672">&gt;</span> optionalInt <span style="color:#f92672">=</span> readInt(<span style="color:#66d9ef">new</span> Scanner(System.<span style="color:#a6e22e">in</span>));
+</span></span><span style="display:flex;"><span>    Optional<span style="color:#f92672">&lt;</span>Long<span style="color:#f92672">&gt;</span> result <span style="color:#f92672">=</span> optionalInt.<span style="color:#a6e22e">map</span>(FunctorExample::compute);
+</span></span><span style="display:flex;"><span>    display(result);
+</span></span><span style="display:flex;"><span>  }
+</span></span></code></pre></div><p>Voilà, vous venez d&rsquo;écrire votre premier foncteur ! En effet, un foncteur n&rsquo;est rien d&rsquo;autre qu&rsquo;une fonction qui applique une autre fonction à des objets dotés d&rsquo;une structure et qui préserve cette structure. Par analogie avec la théorie des catégories, ces objets sont des morphismes, en l&rsquo;occurrence, ici en Haskell, <code>Maybe Int</code> pour lesquels <code>fmap</code> conserve bien leur structure de <code>Maybe</code>. Un foncteur est donc toujours relatif à un type de données générique. En Haskell, les foncteurs sont explicites. Ils sont définis par le type algébrique <code>Functor</code> et <code>Maybe</code> est une instance de ce type et spécifie donc comment le foncteur <code>fmap</code> s&rsquo;applique à elle :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Haskell" data-lang="Haskell"><span style="display:flex;"><span><span style="color:#66d9ef">class</span>  <span style="color:#66d9ef">Functor</span> f  <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>    fmap        <span style="color:#f92672">::</span> (a <span style="color:#f92672">-&gt;</span> b) <span style="color:#f92672">-&gt;</span> f a <span style="color:#f92672">-&gt;</span> f b
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- | Replace all locations in the input with the same value.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- The default definition is @&#39;fmap&#39; . &#39;const&#39;@, but this may be</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- overridden with a more efficient version.</span>
+</span></span><span style="display:flex;"><span>    (<span style="color:#f92672">&lt;$</span>)        <span style="color:#f92672">::</span> a <span style="color:#f92672">-&gt;</span> f b <span style="color:#f92672">-&gt;</span> f a
+</span></span><span style="display:flex;"><span>    (<span style="color:#f92672">&lt;$</span>)        <span style="color:#f92672">=</span>  fmap <span style="color:#f92672">.</span> const
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">instance</span>  <span style="color:#66d9ef">Functor</span> <span style="color:#66d9ef">Maybe</span>  <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>    fmap <span style="color:#66d9ef">_</span> <span style="color:#66d9ef">Nothing</span>       <span style="color:#f92672">=</span> <span style="color:#66d9ef">Nothing</span>
+</span></span><span style="display:flex;"><span>    fmap f (<span style="color:#66d9ef">Just</span> a)      <span style="color:#f92672">=</span> <span style="color:#66d9ef">Just</span> (f a)
+</span></span></code></pre></div><p>On dit alors, par extension, que <code>Maybe</code> est un foncteur. Aussi, nous conserverons par la suite cette dénomination aussi bien à la fonction <code>fmap</code> (<code>map</code> en Java) qu&rsquo;à l&rsquo;objet sur lequel elle s&rsquo;applique (en l&rsquo;occurrence ici <code>Maybe</code>). En Haskell, les fonctions peut aussi être des foncteurs (illustrées ici, avec la fonction <code>fun</code>, via le shell interactif Ghci) :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>$ stack ghci
+</span></span><span style="display:flex;"><span>Configuring GHCi with the following packages: 
+</span></span><span style="display:flex;"><span>GHCi, version 8.0.2: http://www.haskell.org/ghc/  :? <span style="color:#66d9ef">for</span> help
+</span></span><span style="display:flex;"><span>Loaded GHCi configuration from /tmp/ghci5585/ghci-script
+</span></span><span style="display:flex;"><span>Prelude&gt; let i <span style="color:#f92672">=</span> <span style="color:#ae81ff">3</span>
+</span></span><span style="display:flex;"><span>Prelude&gt; let fun <span style="color:#f92672">=</span> fmap <span style="color:#f92672">(</span>*i<span style="color:#f92672">)</span> <span style="color:#f92672">(</span>*i<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>Prelude&gt; fun <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">90</span>
+</span></span></code></pre></div><p>En Java, les foncteurs sont quant à eux implicitement apportés par la méthode <code>map</code>. Nous pouvons donc dire, par abus de langage, que <code>Optional</code> est implicitement un foncteur (un type applicable par un foncteur). Par contre, contrairement en Haskell, les listes en Java ne sont pas sujettes aux foncteurs mais plutôt les <code>Stream</code>, qui sont une construction générique d&rsquo;encapsuler des données et d&rsquo;y appliquer pseudo-paresseusement une chaîne de traitement.</p>
+<p>Passons maintenant à la vitesse supérieure et modifions notre opération <code>compute</code> de façon à ce qu&rsquo;elle accepte désormais deux paramètres au lieu d&rsquo;un seul. Nous nous trouvons face à une situation où nous ne pouvons plus utiliser notre foncteur tel quel car il ne peut s&rsquo;appliquer que sur une fonction à un seul paramètre, ce paramètre censé recevoir l&rsquo;objet encapsulé par notre boite. Voyons ce que donne l&rsquo;application de <code>fmap</code> avec une fonction à deux paramètres sur notre objet <code>Maybe Int</code> :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>$ stack ghci
+</span></span><span style="display:flex;"><span>Configuring GHCi with the following packages: 
+</span></span><span style="display:flex;"><span>GHCi, version 8.0.2: http://www.haskell.org/ghc/  :? <span style="color:#66d9ef">for</span> help
+</span></span><span style="display:flex;"><span>Loaded GHCi configuration from /tmp/ghci5585/ghci-script
+</span></span><span style="display:flex;"><span>Prelude&gt; i <span style="color:#f92672">=</span> <span style="color:#ae81ff">3</span>
+</span></span><span style="display:flex;"><span>Prelude&gt; compute i j <span style="color:#f92672">=</span> i * j
+</span></span><span style="display:flex;"><span>Prelude&gt; :type fmap compute
+</span></span><span style="display:flex;"><span>fmap compute :: <span style="color:#f92672">(</span>Num a, Functor f<span style="color:#f92672">)</span> <span style="color:#f92672">=</span>&gt; f a -&gt; f <span style="color:#f92672">(</span>a -&gt; a<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>Prelude&gt; :type fmap compute <span style="color:#f92672">(</span>Just i<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>fmap compute <span style="color:#f92672">(</span>Just i<span style="color:#f92672">)</span> :: Num a <span style="color:#f92672">=</span>&gt; Maybe <span style="color:#f92672">(</span>a -&gt; a<span style="color:#f92672">)</span>
+</span></span></code></pre></div><p>Nous remarquons qu&rsquo;une autre boite est retournée avec &hellip; une fonction à un paramètre dedans (en Haskell, <code>a -&gt; a</code> est la signature d&rsquo;une fonction à un paramètre qui retourne un valeur de même type). En Haskell, toute fonction à plusieurs paramètres peut se résumer à une fonction à un seul paramètre qui retourne une fonction qui s&rsquo;applique avec les autres paramètres (et ainsi de suite) ; c&rsquo;est ce que l&rsquo;on appelle la <em>curryfication</em> (du nom du mathématicien Haskell Curry) et <code>fmap</code> ne fait rien d&rsquo;autre que <em>curryfier</em> la fonction <code>compute</code> et comme elle préserve la structure de <code>Maybe</code>, elle retourne donc ici un <code>Maybe (Int -&gt; Int)</code> (une boite <code>Maybe</code> avec une fonction à un paramètre dedans). En partant de ce constat, on pourrait étendre notre code existant avec une fonction qui sache appliquer une fonction encapsulée dans une boite (en l&rsquo;occurrence ici un <code>Maybe (Int -&gt; Int)</code>) sur notre <code>Maybe Int</code>. Or, justement il existe une telle fonction en Haskell (ou plus exactement un tel opérateur) : <code>&lt;*&gt;</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> Text.Read (<span style="color:#a6e22e">readMaybe</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- fonction à deux paramètres Int qui retourne un Int</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- (ou encore un fonction à un paramètre Int qui retourne une fonction à un paramètre Int)</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> <span style="color:#f92672">::</span> <span style="color:#66d9ef">Int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> i j <span style="color:#f92672">=</span> i <span style="color:#f92672">*</span> j
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">display</span> result <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">case</span> result <span style="color:#66d9ef">of</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Nothing</span>     <span style="color:#f92672">-&gt;</span> putStrLn <span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Just</span> number <span style="color:#f92672">-&gt;</span> print number
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">main</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  putStrLn <span style="color:#e6db74">&#34;Give me an integer&#34;</span>
+</span></span><span style="display:flex;"><span>  intAsStr <span style="color:#f92672">&lt;-</span> getLine
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> maybeInt <span style="color:#f92672">=</span> readMaybe intAsStr <span style="color:#f92672">::</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> result <span style="color:#f92672">=</span> fmap compute maybeInt <span style="color:#f92672">&lt;*&gt;</span> maybeInt
+</span></span><span style="display:flex;"><span>  display result
+</span></span></code></pre></div><p>Vous venez là aussi d&rsquo;écrire votre premier foncteur applicatif ! En effet, <code>&lt;*&gt;</code> n&rsquo;est rien d&rsquo;autre qu&rsquo;un foncteur applicatif (<em>applicative</em> en anglais). Sachant qu&rsquo;ici <code>fmap compute</code> définit en quelque part un type de foncteurs, on peut écrire qu&rsquo;un foncteur applicatif est un foncteur de foncteurs. Maintenant, comment écrire ceci en Java, sachant que les foncteurs applicatifs et la curryfication n&rsquo;y existent pas. Nous pouvons nous inspirer du code Haskell pour accomplir la même chose :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ApplicativeExample</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> Optional<span style="color:#f92672">&lt;</span>Integer<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">readInt</span>(<span style="color:#66d9ef">final</span> Scanner reader) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (reader.<span style="color:#a6e22e">hasNextInt</span>()) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> Optional.<span style="color:#a6e22e">of</span>(reader.<span style="color:#a6e22e">nextInt</span>());
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> Optional.<span style="color:#a6e22e">empty</span>();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">long</span> <span style="color:#a6e22e">compute</span>(<span style="color:#66d9ef">int</span> i, <span style="color:#66d9ef">int</span> j) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> i <span style="color:#f92672">*</span> j;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> Function<span style="color:#f92672">&lt;</span>Integer, Long<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">curryfiedCompute</span>(<span style="color:#66d9ef">final</span> <span style="color:#66d9ef">int</span> i) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> j <span style="color:#f92672">-&gt;</span> compute(i, j);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> Optional<span style="color:#f92672">&lt;</span>Function<span style="color:#f92672">&lt;</span>Integer, Long<span style="color:#f92672">&gt;&gt;</span> <span style="color:#a6e22e">computeFunctor</span>(Optional<span style="color:#f92672">&lt;</span>Integer<span style="color:#f92672">&gt;</span> optionalInt) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> optionalInt.<span style="color:#a6e22e">map</span>(ApplicativeExample::curryfiedCompute);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#f92672">&lt;</span>T, R<span style="color:#f92672">&gt;</span> Optional<span style="color:#f92672">&lt;</span>R<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">applicativeMap</span>(Optional<span style="color:#f92672">&lt;</span>Function<span style="color:#f92672">&lt;</span>T, R<span style="color:#f92672">&gt;&gt;</span> optionalFunction,
+</span></span><span style="display:flex;"><span>      Optional<span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> optionalParameter) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (optionalParameter.<span style="color:#a6e22e">isPresent</span>() <span style="color:#f92672">&amp;&amp;</span> optionalFunction.<span style="color:#a6e22e">isPresent</span>()) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> Optional.<span style="color:#a6e22e">ofNullable</span>(optionalFunction.<span style="color:#a6e22e">get</span>().<span style="color:#a6e22e">apply</span>(optionalParameter.<span style="color:#a6e22e">get</span>()));
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> Optional.<span style="color:#a6e22e">empty</span>();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">display</span>(<span style="color:#66d9ef">final</span> Optional<span style="color:#f92672">&lt;</span>Long<span style="color:#f92672">&gt;</span> result) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (result.<span style="color:#a6e22e">isPresent</span>()) {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(result.<span style="color:#a6e22e">get</span>());
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String args<span style="color:#f92672">[]</span>) {
+</span></span><span style="display:flex;"><span>    System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;Give me an integer&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">final</span> Optional<span style="color:#f92672">&lt;</span>Integer<span style="color:#f92672">&gt;</span> optionalInt <span style="color:#f92672">=</span> readInt(<span style="color:#66d9ef">new</span> Scanner(System.<span style="color:#a6e22e">in</span>));
+</span></span><span style="display:flex;"><span>    Optional<span style="color:#f92672">&lt;</span>Long<span style="color:#f92672">&gt;</span> result <span style="color:#f92672">=</span> applicativeMap(computeFunctor(optionalInt), optionalInt);
+</span></span><span style="display:flex;"><span>    display(result);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Pour simplifier le code et rendre réutilisable les foncteurs applicatifs, nous pouvons réécrire la classe Optional pour qu&rsquo;elle puisse supporter les foncteurs applicatifs :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ApplicativeOptional</span><span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> {
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#f92672">&lt;</span>U<span style="color:#f92672">&gt;</span> ApplicativeOptional<span style="color:#f92672">&lt;</span>U<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">appMap</span>(ApplicativeOptional<span style="color:#f92672">&lt;</span>Function<span style="color:#f92672">&lt;?</span> <span style="color:#66d9ef">super</span> T, <span style="color:#f92672">?</span> <span style="color:#66d9ef">extends</span> U<span style="color:#f92672">&gt;&gt;</span> mapper) {
+</span></span><span style="display:flex;"><span>    Objects.<span style="color:#a6e22e">requireNonNull</span>(mapper);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (isPresent() <span style="color:#f92672">&amp;&amp;</span> mapper.<span style="color:#a6e22e">isPresent</span>()) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> ofNullable(mapper.<span style="color:#a6e22e">get</span>().<span style="color:#a6e22e">apply</span>(value));
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> empty();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>et utiliser cette nouvelle classe dans notre exemple :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ApplicativeExample</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> ApplicativeOptional<span style="color:#f92672">&lt;</span>Integer<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">readInt</span>(<span style="color:#66d9ef">final</span> Scanner reader) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (reader.<span style="color:#a6e22e">hasNextInt</span>()) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> ApplicativeOptional.<span style="color:#a6e22e">of</span>(reader.<span style="color:#a6e22e">nextInt</span>());
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> ApplicativeOptional.<span style="color:#a6e22e">empty</span>();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">long</span> <span style="color:#a6e22e">compute</span>(<span style="color:#66d9ef">int</span> i, <span style="color:#66d9ef">int</span> j) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> i <span style="color:#f92672">*</span> j;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> Function<span style="color:#f92672">&lt;</span>Integer, Long<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">curryfiedCompute</span>(<span style="color:#66d9ef">final</span> <span style="color:#66d9ef">int</span> i) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> j <span style="color:#f92672">-&gt;</span> compute(i, j);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">display</span>(<span style="color:#66d9ef">final</span> ApplicativeOptional<span style="color:#f92672">&lt;</span>Long<span style="color:#f92672">&gt;</span> result) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (result.<span style="color:#a6e22e">isPresent</span>()) {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(result.<span style="color:#a6e22e">get</span>());
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String args<span style="color:#f92672">[]</span>) {
+</span></span><span style="display:flex;"><span>    System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;Give me an integer&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">final</span> ApplicativeOptional<span style="color:#f92672">&lt;</span>Integer<span style="color:#f92672">&gt;</span> optionalInt <span style="color:#f92672">=</span> readInt(<span style="color:#66d9ef">new</span> Scanner(System.<span style="color:#a6e22e">in</span>));
+</span></span><span style="display:flex;"><span>    ApplicativeOptional<span style="color:#f92672">&lt;</span>Long<span style="color:#f92672">&gt;</span> result <span style="color:#f92672">=</span> optionalInt.<span style="color:#a6e22e">appMap</span>(optionalInt.<span style="color:#a6e22e">map</span>(ApplicativeExample::curryfiedCompute));
+</span></span><span style="display:flex;"><span>    display(result);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>En Haskell, comme pour les foncteurs, les foncteurs applicatifs sont définis par un type algébrique, ici <code>Applicative</code> et là aussi <code>Maybe</code> est une instance de celui-ci :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#66d9ef">Functor</span> f <span style="color:#f92672">=&gt;</span> <span style="color:#66d9ef">Applicative</span> f <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">{-# MINIMAL pure, ((&lt;*&gt;) | liftA2) #-}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- | Lift a value.</span>
+</span></span><span style="display:flex;"><span>    pure <span style="color:#f92672">::</span> a <span style="color:#f92672">-&gt;</span> f a
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- | Sequential application.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">--</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- A few functors support an implementation of &#39;&lt;*&gt;&#39; that is more</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- efficient than the default one.</span>
+</span></span><span style="display:flex;"><span>    (<span style="color:#f92672">&lt;*&gt;</span>) <span style="color:#f92672">::</span> f (a <span style="color:#f92672">-&gt;</span> b) <span style="color:#f92672">-&gt;</span> f a <span style="color:#f92672">-&gt;</span> f b
+</span></span><span style="display:flex;"><span>    (<span style="color:#f92672">&lt;*&gt;</span>) <span style="color:#f92672">=</span> liftA2 id
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- | Lift a binary function to actions.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">--</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- Some functors support an implementation of &#39;liftA2&#39; that is more</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- efficient than the default one. In particular, if &#39;fmap&#39; is an</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- expensive operation, it is likely better to use &#39;liftA2&#39; than to</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- &#39;fmap&#39; over the structure and then use &#39;&lt;*&gt;&#39;.</span>
+</span></span><span style="display:flex;"><span>    liftA2 <span style="color:#f92672">::</span> (a <span style="color:#f92672">-&gt;</span> b <span style="color:#f92672">-&gt;</span> c) <span style="color:#f92672">-&gt;</span> f a <span style="color:#f92672">-&gt;</span> f b <span style="color:#f92672">-&gt;</span> f c
+</span></span><span style="display:flex;"><span>    liftA2 f x <span style="color:#f92672">=</span> (<span style="color:#f92672">&lt;*&gt;</span>) (fmap f x)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">instance</span> <span style="color:#66d9ef">Applicative</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>    pure <span style="color:#f92672">=</span> <span style="color:#66d9ef">Just</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Just</span> f <span style="color:#f92672">&lt;*&gt;</span> m       <span style="color:#f92672">=</span> fmap f m
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Nothing</span> <span style="color:#f92672">&lt;*&gt;</span> _m     <span style="color:#f92672">=</span> <span style="color:#66d9ef">Nothing</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    liftA2 f (<span style="color:#66d9ef">Just</span> x) (<span style="color:#66d9ef">Just</span> y) <span style="color:#f92672">=</span> <span style="color:#66d9ef">Just</span> (f x y)
+</span></span><span style="display:flex;"><span>    liftA2 <span style="color:#66d9ef">_</span> <span style="color:#66d9ef">_</span> <span style="color:#66d9ef">_</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">Nothing</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Just</span> _m1 <span style="color:#f92672">*&gt;</span> m2        <span style="color:#f92672">=</span> m2
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Nothing</span>  <span style="color:#f92672">*&gt;</span> _m2       <span style="color:#f92672">=</span> <span style="color:#66d9ef">Nothing</span>
+</span></span></code></pre></div><p>Nous constatons que pour qu&rsquo;un type soit applicable par un foncteur applicatif, il faut qu&rsquo;il le soit déjà par un foncteur (logique !). Par extension, on dit que <code>Maybe</code> est aussi un foncteur applicatif. On remarque aussi l&rsquo;existence d&rsquo;une fonction <code>liftA2</code>, basée sur <code>&lt;*&gt;</code>, qui permet de simplifier l&rsquo;écriture de notre programme en prenant en compte directement les fonctions à deux paramètres et les appliquer à deux foncteurs :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> Control.Applicative (<span style="color:#a6e22e">liftA2</span>)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> Text.Read (<span style="color:#a6e22e">readMaybe</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> i j <span style="color:#f92672">=</span> i <span style="color:#f92672">*</span> j
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">display</span> result <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">case</span> result <span style="color:#66d9ef">of</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Nothing</span>     <span style="color:#f92672">-&gt;</span> putStrLn <span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Just</span> number <span style="color:#f92672">-&gt;</span> print number
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">main</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  putStrLn <span style="color:#e6db74">&#34;Give me an integer&#34;</span>
+</span></span><span style="display:flex;"><span>  intAsStr <span style="color:#f92672">&lt;-</span> getLine
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> maybeInt <span style="color:#f92672">=</span> readMaybe intAsStr <span style="color:#f92672">::</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> result <span style="color:#f92672">=</span> liftA2 compute maybeInt maybeInt
+</span></span><span style="display:flex;"><span>  display result
+</span></span></code></pre></div><p>De la même manière, nous pourrions aussi écrire en Java un équivalent à <code>liftA2</code> :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ApplicativeOptional</span><span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> {
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#f92672">&lt;</span>U, R<span style="color:#f92672">&gt;</span> ApplicativeOptional<span style="color:#f92672">&lt;</span>R<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">biLift</span>(<span style="color:#66d9ef">final</span> BiFunction<span style="color:#f92672">&lt;</span>T, U, R<span style="color:#f92672">&gt;</span> mapper, ApplicativeOptional<span style="color:#f92672">&lt;</span>U<span style="color:#f92672">&gt;</span> param) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (param.<span style="color:#a6e22e">isPresent</span>() <span style="color:#f92672">&amp;&amp;</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">isPresent</span>()) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> ApplicativeOptional.<span style="color:#a6e22e">ofNullable</span>(mapper.<span style="color:#a6e22e">apply</span>(<span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">get</span>(), param.<span style="color:#a6e22e">get</span>()));
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> ApplicativeOptional.<span style="color:#a6e22e">empty</span>();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  ...
+</span></span></code></pre></div><p>et l&rsquo;utiliser dans notre programme :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String args<span style="color:#f92672">[]</span>) {
+</span></span><span style="display:flex;"><span>    System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;Give me an integer&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">final</span> ApplicativeOptional<span style="color:#f92672">&lt;</span>Integer<span style="color:#f92672">&gt;</span> optionalInt <span style="color:#f92672">=</span> readInt(<span style="color:#66d9ef">new</span> Scanner(System.<span style="color:#a6e22e">in</span>));
+</span></span><span style="display:flex;"><span>    ApplicativeOptional<span style="color:#f92672">&lt;</span>Long<span style="color:#f92672">&gt;</span> result <span style="color:#f92672">=</span> optionalInt.<span style="color:#a6e22e">biLift</span>(ApplicativeExample::compute, optionalInt);
+</span></span><span style="display:flex;"><span>    display(result);
+</span></span><span style="display:flex;"><span>  }
+</span></span></code></pre></div><p>Nous avons donc vu ce qu&rsquo;était un foncteur et un foncteur applicatif (un foncteur de foncteurs) et à quels usages ils répondaient. Un foncteur pourra être utilisé pour appliquer des fonctions à des objets dotés d&rsquo;une structure interne et conserver celle-ci sans avoir à accéder directement aux détails de cette structure. De tels objets sont, comme nous l&rsquo;avons vu, en général des types génériques qui véhiculent un contexte. Un foncteur applicatif n&rsquo;est rien d&rsquo;autre qu&rsquo;une extension des foncteurs aux fonctions mêmes et permet de pouvoir appliquer une boite avec une fonction sur une boite avec une valeur. Ceci est utile lorsqu&rsquo;il s&rsquo;agit d&rsquo;appliquer, comme dans notre exemple, des fonctions à plusieurs paramètres sur un objet doté d&rsquo;une structure, mais il peut être aussi utilisé avec des fonctions obtenues à partir d&rsquo;un autre traitement contextuel.</p>
+<p>Ne nous arrêtons pas pour autant là et continuons de faire évoluer notre programme. Imaginons maintenant que notre fonction <code>compute</code> a un comportement distinct en fonction de ses paramètres. Par exemple, qu&rsquo;elle n&rsquo;effectue son opération qu&rsquo;avec les entiers positifs :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> <span style="color:#f92672">::</span> <span style="color:#66d9ef">Int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> i j
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> i <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">||</span> j <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">Nothing</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> otherwise      <span style="color:#f92672">=</span> <span style="color:#66d9ef">Just</span> <span style="color:#f92672">$</span> i <span style="color:#f92672">*</span> j
+</span></span></code></pre></div><p>Cette fois ci, <code>compute</code> retourne une boite avec potentiellement le résultat du calcul, sinon rien. A première vue <code>fmap compute</code> devrait retourner un foncteur avec notre fonction <code>compute</code> curryfiée. Or comme cette dernière accepte comme paramètre un simple entier, l&rsquo;opérateur <code>&lt;*&gt;</code> devrait pouvoir l&rsquo;appliquer à notre <code>Maybe Int</code>. Sachant de plus que l&rsquo;opérateur <code>&lt;*&gt;</code> préserve la structure de notre boite <code>Maybe Int</code> auquel il est appliqué, et que la fonction curryfiée retourne elle-même une boite, on est en droit à s&rsquo;attendre à ce que l&rsquo;application de l&rsquo;opérateur retourne un <code>Maybe (Maybe Int)</code>, résultat que ne saurait interpréter la fonction <code>display</code> telle qu&rsquo;elle est écrite. Vérifions ceci :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>Configuring GHCi with the following packages: 
+</span></span><span style="display:flex;"><span>GHCi, version 8.0.2: http://www.haskell.org/ghc/  :? <span style="color:#66d9ef">for</span> help
+</span></span><span style="display:flex;"><span>Loaded GHCi configuration from /tmp/ghci9751/ghci-script
+</span></span><span style="display:flex;"><span>Prelude&gt; compute i j | i &lt; <span style="color:#ae81ff">0</span> <span style="color:#f92672">&amp;&amp;</span> j &lt; 0 <span style="color:#f92672">=</span> Nothing | otherwise <span style="color:#f92672">=</span> Just $ i * j
+</span></span><span style="display:flex;"><span>Prelude&gt; fmap compute <span style="color:#f92672">(</span>Just 3<span style="color:#f92672">)</span> &lt;*&gt; Just <span style="color:#ae81ff">3</span>
+</span></span><span style="display:flex;"><span>Just <span style="color:#f92672">(</span>Just 9<span style="color:#f92672">)</span>
+</span></span></code></pre></div><p>C&rsquo;est bien le cas. Or, ce que l&rsquo;on voudrait c&rsquo;est en retour un <code>Maybe Int</code>. L&rsquo;idée ici est soit de trouver une fonction en lieu et place de <code>&lt;*&gt;</code> qui fasse ça tout seul, soit étendre comme précédemment notre composition fonctionnelle en y introduisant une autre fonction qui, à partir d&rsquo;une boite de boite, retourne la boite contenue. Et ça tombe bien parce qu&rsquo;Haskell fournit une telle fonction, ou plus exactement un tel opérateur (là aussi) : <code>&gt;&gt;=</code>. Voyons ce que cela donne :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> Text.Read (<span style="color:#a6e22e">readMaybe</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> <span style="color:#f92672">::</span> <span style="color:#66d9ef">Int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> i j
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> i <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">||</span> j <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">Nothing</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> otherwise      <span style="color:#f92672">=</span> <span style="color:#66d9ef">Just</span> <span style="color:#f92672">$</span> i <span style="color:#f92672">*</span> j
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">display</span> result <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">case</span> result <span style="color:#66d9ef">of</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Nothing</span>     <span style="color:#f92672">-&gt;</span> putStrLn <span style="color:#e6db74">&#34;You don&#39;t give me a positive integer :-(&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Just</span> number <span style="color:#f92672">-&gt;</span> print number
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">main</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  putStrLn <span style="color:#e6db74">&#34;Give me a positive integer&#34;</span>
+</span></span><span style="display:flex;"><span>  intAsStr <span style="color:#f92672">&lt;-</span> getLine
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> maybeInt <span style="color:#f92672">=</span> readMaybe intAsStr <span style="color:#f92672">::</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> result <span style="color:#f92672">=</span> fmap compute maybeInt <span style="color:#f92672">&lt;*&gt;</span> maybeInt <span style="color:#f92672">&gt;&gt;=</span> id
+</span></span><span style="display:flex;"><span>  display result
+</span></span></code></pre></div><p>Afin d&rsquo;obtenir juste ce que contient la boite <code>Maybe (Maybe Int)</code>, c&rsquo;est-à-dire <code>Maybe Int</code>, nous appliquons l&rsquo;opérateur <code>&gt;&gt;=</code> directement sur la fonction identité <code>id</code>. Il existe toutefois une fonction qui fait déjà ceci : <code>join</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> Text.Read (<span style="color:#a6e22e">readMaybe</span>)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> Control.Monad (<span style="color:#a6e22e">join</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> <span style="color:#f92672">::</span> <span style="color:#66d9ef">Int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> i j
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> i <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">||</span> j <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">Nothing</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> otherwise      <span style="color:#f92672">=</span> <span style="color:#66d9ef">Just</span> <span style="color:#f92672">$</span> i <span style="color:#f92672">*</span> j
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">display</span> result <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">case</span> result <span style="color:#66d9ef">of</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Nothing</span>     <span style="color:#f92672">-&gt;</span> putStrLn <span style="color:#e6db74">&#34;You don&#39;t give me a positive integer :-(&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Just</span> number <span style="color:#f92672">-&gt;</span> print number
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">main</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  putStrLn <span style="color:#e6db74">&#34;Give me a positive integer&#34;</span>
+</span></span><span style="display:flex;"><span>  intAsStr <span style="color:#f92672">&lt;-</span> getLine
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> maybeInt <span style="color:#f92672">=</span> readMaybe intAsStr <span style="color:#f92672">::</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> result <span style="color:#f92672">=</span> join <span style="color:#f92672">$</span> fmap compute maybeInt <span style="color:#f92672">&lt;*&gt;</span> maybeInt
+</span></span><span style="display:flex;"><span>  display result
+</span></span></code></pre></div><p>Voilà, nous venons d&rsquo;introduire le concept de monade. Une monade n&rsquo;est pas cette fois-ci un morphisme comme le sont les foncteurs et les foncteurs applicatifs mais plutôt une construction, un type algébrique abstrait, reposant sur les foncteurs et qui est défini par les propriétés suivantes :</p>
+<ul>
+<li>il existe une correspondance qui à tout type générique relie un type monadique ; autrement dit, par simplification, un constructeur qui à une valeur retourne une monade avec cette valeur. Dans notre exemple, <code>fmap compute</code> retourne une monade avec un tel constructeur (la fonction <code>compute</code> curryfiée) ;</li>
+<li>il existe une opération de composition interne associative entre monades sous forme d&rsquo;un foncteur, donc qui préserve la structure monadique. Dans notre exemple, il s&rsquo;agit de <code>&gt;&gt;=</code> ;</li>
+<li>il existe un élément neutre, appelé identité. Dans le cas des <code>Maybe a</code>, c&rsquo;est <code>Nothing</code>.</li>
+</ul>
+<p>Une monade est une application aux catégories (en gros, dans notre cas, aux foncteurs) ce que sont les monoïdes en algèbre (qui sont des ensembles munis d&rsquo;une loi de composition interne associative et d&rsquo;un élément neutre). D&rsquo;où le nom de monade. En Haskell, comme pour les foncteurs et les foncteurs applicatifs, les monades sont définis explicitement par un type algébrique, <code>Monad</code> et, comme on s&rsquo;en est douté, <code>Maybe</code> est aussi une instance de celui-ci :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#66d9ef">Applicative</span> m <span style="color:#f92672">=&gt;</span> <span style="color:#66d9ef">Monad</span> m <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- | Sequentially compose two actions, passing any value produced</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- by the first as an argument to the second.</span>
+</span></span><span style="display:flex;"><span>    (<span style="color:#f92672">&gt;&gt;=</span>)       <span style="color:#f92672">::</span> forall a b<span style="color:#f92672">.</span> m a <span style="color:#f92672">-&gt;</span> (a <span style="color:#f92672">-&gt;</span> m b) <span style="color:#f92672">-&gt;</span> m b
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- | Sequentially compose two actions, discarding any value produced</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- by the first, like sequencing operators (such as the semicolon)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- in imperative languages.</span>
+</span></span><span style="display:flex;"><span>    (<span style="color:#f92672">&gt;&gt;</span>)        <span style="color:#f92672">::</span> forall a b<span style="color:#f92672">.</span> m a <span style="color:#f92672">-&gt;</span> m b <span style="color:#f92672">-&gt;</span> m b
+</span></span><span style="display:flex;"><span>    m <span style="color:#f92672">&gt;&gt;</span> k <span style="color:#f92672">=</span> m <span style="color:#f92672">&gt;&gt;=</span> <span style="color:#a6e22e">\</span><span style="color:#66d9ef">_</span> <span style="color:#f92672">-&gt;</span> k <span style="color:#75715e">-- See Note [Recursive bindings for Applicative/Monad]</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">{-# INLINE (&gt;&gt;) #-}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- | Inject a value into the monadic type.</span>
+</span></span><span style="display:flex;"><span>    return      <span style="color:#f92672">::</span> a <span style="color:#f92672">-&gt;</span> m a
+</span></span><span style="display:flex;"><span>    return      <span style="color:#f92672">=</span> pure
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">instance</span>  <span style="color:#66d9ef">Monad</span> <span style="color:#66d9ef">Maybe</span>  <span style="color:#66d9ef">where</span>
+</span></span><span style="display:flex;"><span>    (<span style="color:#66d9ef">Just</span> x) <span style="color:#f92672">&gt;&gt;=</span> k      <span style="color:#f92672">=</span> k x
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Nothing</span>  <span style="color:#f92672">&gt;&gt;=</span> <span style="color:#66d9ef">_</span>      <span style="color:#f92672">=</span> <span style="color:#66d9ef">Nothing</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    (<span style="color:#f92672">&gt;&gt;</span>) <span style="color:#f92672">=</span> (<span style="color:#f92672">*&gt;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">...</span>
+</span></span></code></pre></div><p>Donc, pour qu&rsquo;un type soit une monade il faut qu&rsquo;il soit applicable aux foncteurs applicatifs et donc aux foncteurs. En l&rsquo;occurrence, <code>Maybe</code> est une monade.</p>
+<p>A l&rsquo;image des foncteurs applicatifs, il existe une méthode <code>liftM2</code> que nous pouvons ici utiliser pour simplifier notre code :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> Text.Read (<span style="color:#a6e22e">readMaybe</span>)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> Control.Monad (<span style="color:#a6e22e">liftM2</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> <span style="color:#f92672">::</span> <span style="color:#66d9ef">Int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">compute</span> i j
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> i <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">||</span> j <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">Nothing</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> otherwise      <span style="color:#f92672">=</span> <span style="color:#66d9ef">Just</span> <span style="color:#f92672">$</span> i <span style="color:#f92672">*</span> j
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">display</span> result <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">case</span> result <span style="color:#66d9ef">of</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Nothing</span>     <span style="color:#f92672">-&gt;</span> putStrLn <span style="color:#e6db74">&#34;You don&#39;t give me a positive integer :-(&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">Just</span> number <span style="color:#f92672">-&gt;</span> print number
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">main</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>  putStrLn <span style="color:#e6db74">&#34;Give me a positive integer&#34;</span>
+</span></span><span style="display:flex;"><span>  intAsStr <span style="color:#f92672">&lt;-</span> getLine
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> maybeInt <span style="color:#f92672">=</span> readMaybe intAsStr <span style="color:#f92672">::</span> <span style="color:#66d9ef">Maybe</span> <span style="color:#66d9ef">Int</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> result <span style="color:#f92672">=</span> liftM2 compute maybeInt maybeInt
+</span></span><span style="display:flex;"><span>  display result
+</span></span></code></pre></div><p>N&rsquo;avez vous pas trouvé une ressemblance de l&rsquo;opérateur <code>&gt;&gt;=</code> avec celui <code>&lt;$&gt;</code>, autrement dit avec la fonction équivalente <code>fmap</code> ? En fait, tout simplement, l&rsquo;opérateur <code>&gt;&gt;=</code> n&rsquo;est rien d&rsquo;autre que ce que l&rsquo;on appelle un <em>flat map</em>. En partant de ce constat, il est alors relativement simple d&rsquo;écrire un code équivalent en Java. La classe <code>Optional</code> dispose de la méthode <code>flatMap</code> mais ne supporte pas les foncteurs applicatifs. Aussi créons une nouvelle classe, <code>MonadicOptional</code>, qui soit sujet non seulement aux foncteurs applicatifs mais aussi au <em>flat map</em> :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">final</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MonadicOptional</span><span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span>  {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#f92672">&lt;</span>U<span style="color:#f92672">&gt;</span> MonadicOptional<span style="color:#f92672">&lt;</span>U<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">appMap</span>(MonadicOptional<span style="color:#f92672">&lt;</span>Function<span style="color:#f92672">&lt;?</span> <span style="color:#66d9ef">super</span> T, <span style="color:#f92672">?</span> <span style="color:#66d9ef">extends</span> U<span style="color:#f92672">&gt;&gt;</span> mapper) {
+</span></span><span style="display:flex;"><span>    Objects.<span style="color:#a6e22e">requireNonNull</span>(mapper);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (isPresent() <span style="color:#f92672">&amp;&amp;</span> mapper.<span style="color:#a6e22e">isPresent</span>()) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> ofNullable(mapper.<span style="color:#a6e22e">get</span>().<span style="color:#a6e22e">apply</span>(value));
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> empty();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#f92672">&lt;</span>u<span style="color:#f92672">&gt;</span> MonadicOptional<span style="color:#f92672">&lt;</span>U<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">flatMap</span>(Function<span style="color:#f92672">&lt;?</span> <span style="color:#66d9ef">super</span> T, MonadicOptional<span style="color:#f92672">&lt;</span>U<span style="color:#f92672">&gt;&gt;</span> mapper) {
+</span></span><span style="display:flex;"><span>    Objects.<span style="color:#a6e22e">requireNonNull</span>(mapper);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span>isPresent())
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> empty();
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> Objects.<span style="color:#a6e22e">requireNonNull</span>(mapper.<span style="color:#a6e22e">apply</span>(get()));
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>puis utilisons le dans notre programme :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MonadExample</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> MonadicOptional<span style="color:#f92672">&lt;</span>Long<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">compute</span>(<span style="color:#66d9ef">int</span> i, <span style="color:#66d9ef">int</span> j) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (i <span style="color:#f92672">&lt;</span> 0 <span style="color:#f92672">&amp;&amp;</span> j <span style="color:#f92672">&lt;</span> 0) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> MonadicOptional.<span style="color:#a6e22e">empty</span>();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> MonadicOptional.<span style="color:#a6e22e">ofNullable</span>((<span style="color:#66d9ef">long</span>) (i <span style="color:#f92672">*</span> j));
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> Function<span style="color:#f92672">&lt;</span>Integer, MonadicOptional<span style="color:#f92672">&lt;</span>Long<span style="color:#f92672">&gt;&gt;</span> <span style="color:#a6e22e">curriedCompute</span>(<span style="color:#66d9ef">final</span> <span style="color:#66d9ef">int</span> i) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> j <span style="color:#f92672">-&gt;</span> compute(i, j);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> MonadicOptional<span style="color:#f92672">&lt;</span>Integer<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">readInt</span>(<span style="color:#66d9ef">final</span> Scanner reader) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (reader.<span style="color:#a6e22e">hasNextInt</span>()) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> MonadicOptional.<span style="color:#a6e22e">of</span>(reader.<span style="color:#a6e22e">nextInt</span>());
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> MonadicOptional.<span style="color:#a6e22e">empty</span>();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">display</span>(<span style="color:#66d9ef">final</span> MonadicOptional<span style="color:#f92672">&lt;</span>Long<span style="color:#f92672">&gt;</span> result) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (result.<span style="color:#a6e22e">isPresent</span>()) {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(result.<span style="color:#a6e22e">get</span>());
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>      System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;You don&#39;t give me an integer :-(&#34;</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String args<span style="color:#f92672">[]</span>) {
+</span></span><span style="display:flex;"><span>    System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;Give me an integer&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">final</span> MonadicOptional<span style="color:#f92672">&lt;</span>Integer<span style="color:#f92672">&gt;</span> optionalInt <span style="color:#f92672">=</span> readInt(<span style="color:#66d9ef">new</span> Scanner(System.<span style="color:#a6e22e">in</span>));
+</span></span><span style="display:flex;"><span>    MonadicOptional<span style="color:#f92672">&lt;</span><span style="color:#66d9ef">long</span><span style="color:#f92672">&gt;</span> result <span style="color:#f92672">=</span> optionalInt.<span style="color:#a6e22e">appMap</span>(optionalInt.<span style="color:#a6e22e">map</span>(MonadExample::curriedCompute)).<span style="color:#a6e22e">flatMap</span>(Function.<span style="color:#a6e22e">identity</span>());
+</span></span><span style="display:flex;"><span>    display(result);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>En conclusion, les foncteurs et les foncteurs applicatifs sont les briques de base nécessaire à la conception des monades dont l&rsquo;intérêt est finalement de pouvoir chaîner des actions sur un type générique doté d&rsquo;une structure tout en conservant celle-ci. Les monades établissent l&rsquo;ensemble des propriétés que doivent vérifier de tels types génériques, permettant ainsi de les manipuler sans avoir à casser, pour ce faire, leur structure et répandre ainsi leur contexte dans tout le programme (les effets de bords), perdant ainsi potentiellement le contrôle sur celui-ci et ouvrant la voie à des bogues potentiels, et limitant aussi l&rsquo;évolution et l&rsquo;extension du code.</p>
+<p>Vous comprenez maintenant aussi d&rsquo;où proviennent les <em>map</em> et les <em>flat map</em> et, par extension, le <em>map-reduce</em>. Il est toutefois dommage que de telles constructions, en provenance de la programmation fonctionnelle, soit récupérées et intégrées dans les langages impératifs, comme Java, sans comprendre, et donc prendre en compte, l&rsquo;essence même de celles-ci. C&rsquo;est ce qui explique pourquoi elles apparaîssent si limitées et donc fustrantes à utiliser dans certains contextes avec des langages comme Java.</p>
+<p>Pour finir, j&rsquo;espère que ce billet aura été explicite dans sa présentation de ce que sont les foncteurs, les foncteurs applicatifs, et les monades et que de là vous ayez une meilleur compréhension de ce qu&rsquo;ils peuvent apporter dans vos programmes.</p>
+
+      </article>
+    </div>
+  </div>
+
+  
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1">
+      <hr class="m-0"/>
+    </div>
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-2">
+      
+      <div class="blog-tags">
+        
+        <a href="http://localhost:1313/tags/functor/">Functor</a>
+        
+        <a href="http://localhost:1313/tags/applicative/">Applicative</a>
+        
+        <a href="http://localhost:1313/tags/monad/">Monad</a>
+        
+        <a href="http://localhost:1313/tags/haskell/">Haskell</a>
+        
+        <a href="http://localhost:1313/tags/java/">Java</a>
+        
+        <a href="http://localhost:1313/tags/programmation-fonctionnelle/">programmation fonctionnelle</a>
+        
+      </div>
+      
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+      
+    </div>
+
+    
+
+    <div class="col-lg-8 offset-lg-2 col-md-12 offset-md-1 pt-4">
+      
+      <ul class="list-group list-group-horizontal" style="flex-direction: row">
+        
+        <li class="list-group-item b-0 p-0">
+
+          <a type="button" class="btn btn-dark" role="button" href="http://localhost:1313/post/immutabilite_java/"
+            data-toggle="tooltip" data-placement="top" title="Exemple d&#39;immutabilité en Java">&larr;
+            Billet précédent</a>
+        </li>
+        
+
+
+        
+        <li class="list-group-item ms-auto b-0 p-0">
+          <a type="button" class="btn btn-dark" role="button" href="http://localhost:1313/post/extensibilite_langages/"
+            data-toggle="tooltip" data-placement="top" title="L&#39;extensibilité dans différents langages">Billet suivant
+            &rarr;</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+    </div>
+  </div>
+  
+</div>
+
+<div class="">
+  
+  
+
+  
+  
+  
+  <div class="disqus-comments">
+    <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "miguel-moquillon-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+  </div>
+  
+  
+  
+
+</div>
+
+    
+
+
+<footer>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <ul
+          class="list-inline list-group list-group-horizontal text-center footer-links d-flex justify-content-center flex-row">
+
+          
+          
+          <li>
+            <a href="" title="RSS">
+              <span class="mx-2">
+                <i class="bi bi-rss"></i>
+              </span>
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <p class="credits copyright text-muted">
+          
+          
+          Miguel Moquillon
+          
+          
+
+          &nbsp;&bull;&nbsp;&copy;
+          
+          2012 - 2024
+          
+
+          
+          &nbsp;&bull;&nbsp;
+          <a href="http://localhost:1313/">points de vue d&#39;un codeur</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          Généré avec <a href="https://gohugo.io">Hugo</a> & <a href="https://github.com/binokochumolvarghese/lightbi-hugo">Lightbi.</a>&nbsp; Made with ❤ by <a href="https://binovarghese.com">Bino</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer><script src="http://localhost:1313/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script> hljs.highlightAll(); </script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre.chroma").forEach(function (element) {
+      element.style.padding = "0";
+    });
+  });
+</script>
+    
+  </body>
+</html>
+

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>L&#39;égalité d&#39;identité et l&#39;égalité de valeur en Java - points de vue d&#39;un codeur</title>
+<meta name="description" content="L&#39;égalité d&#39;identité vs. égalité de valeur des objets en Java">
+<script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "points de vue d\u0027un codeur",
+    
+    "url": "http:\/\/localhost:1313\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "http:\/\/localhost:1313\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "http:\/\/localhost:1313\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "http:\/\/localhost:1313\/post\/egalite_id_vs_valeur-copy\/",
+          "name": "L\u0027égalité d\u0027identité et l\u0027égalité de valeur en java"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : ""
+  },
+  "headline": "L\u0027égalité d\u0027identité et l\u0027égalité de valeur en Java",
+  "description" : "L\u0027égalité d\u0027identité vs. égalité de valeur des objets en Java",
+  "inLanguage" : "fr",
+  "wordCount":  1181 ,
+  "datePublished" : "2016-11-29T00:00:00",
+  "dateModified" : "2016-11-29T00:00:00",
+  "image" : "http:\/\/localhost:1313\/",
+  "keywords" : [ "programmation, Java" ],
+  "mainEntityOfPage" : "http:\/\/localhost:1313\/post\/egalite_id_vs_valeur-copy\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "http:\/\/localhost:1313\/",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "http:\/\/localhost:1313\/",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+<meta property="og:title" content="L&#39;égalité d&#39;identité et l&#39;égalité de valeur en Java" />
+<meta property="og:description" content="L&#39;égalité d&#39;identité vs. égalité de valeur des objets en Java">
+<meta property="og:image" content="http://localhost:1313/img/post/egalite.jpg" />
+<meta property="og:url" content="http://localhost:1313/post/egalite_id_vs_valeur-copy/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="points de vue d&#39;un codeur" />
+<link rel="apple-touch-icon" sizes="180x180" href=" http://localhost:1313/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon/favicon-16x16.png">
+
+
+<meta name="generator" content="Hugo 0.136.4">
+<link rel="alternate" href="http://localhost:1313/index.xml" type="application/rss+xml" title="points de vue d&#39;un codeur">
+<script src="http://localhost:1313/js/dark-mode.js"></script><script src="http://localhost:1313/vendor/lunr/lunr.min.js"></script><script src="http://localhost:1313/vendor/lunr/lunr.stemmer.support.js"></script>
+        <script src="http://localhost:1313/vendor/lunr/lunr.fr.js"></script><script src="http://localhost:1313/js/lunr-search.js" data-index="/search.json"></script><link rel="stylesheet" href="/style.min.css">
+<meta name="author" content="Miguel Moquillon">
+<link rel="stylesheet" href="/css/main.css">
+<script>setTheme('light');</script>
+
+
+
+
+
+  </head>
+  <body>
+    
+<div class="container fixed-top mw-100">
+  <div class="row justify-content-center">
+    <div class="col-sm-12 col-md-12 col-lg-10 col-xl-10">
+
+      <nav class="navbar navbar-expand-lg navbar-light fixed-top p-0">
+        <div class="container">
+
+          <a class="navbar-brand fw-bold" href="http://localhost:1313/">points de vue d&#39;un codeur</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav mb-2 mb-lg-0 align-items-baseline">
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link  active " title="Billets"
+                  href="/post/"> Billets</a>
+              </li>
+
+              
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link " title="A Propos"
+                  href="/about/"> A Propos</a>
+              </li>
+
+              
+              
+
+
+                
+            
+
+            
+              <li class="nav-item nav-link">
+                <a id="dark-mode-toggle" class="bi bi-moon-stars" role="button"></a>
+              </li>
+
+              
+              
+              <li class="nav-item search-item">
+                <form id="search" class="search" role="search">
+                  <label for="search-input" class="bi bi-search search-icon"></label>
+                  <input type="search" id="search-input" class="search-input">
+                </form>
+              </li>
+              
+            </ul>
+
+            
+            <template id="search-heading" hidden data-results-none=""
+              data-results-one=""
+              data-results-many="">
+              <div class="row">
+                <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+                  <h1 id="search-title" class="search-title"></h1>
+                </div>
+              </div>
+            </template>
+
+            <template id="search-result" hidden>
+              <div class="row">
+                <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+                  <article class="content post">
+                    <h2><a class="summary-title-link"></a></h2>
+                    <div class="post-entry"></div>
+                    <div class="read-more-section">
+                      <h6 class="text-muted link-underline">
+                        <a class="read-more-link">
+                          Voir plus
+                          <i class="bi bi-arrow-right"></i>
+                        </a>
+                      </h6>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </template>
+            
+          </div>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+</div>
+    
+
+
+
+
+
+
+
+
+
+<header class="header-section ">
+
+  <div class="intro-header no-img mt-10">
+    <div class="container">
+      <div class="row justify-content-center">
+        
+        <div class="col-sm-12 col-md-12 col-lg-8 col-xl-8">
+          
+
+          
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            
+
+            <div class="post-heading">
+              
+
+              
+
+              
+              <h1 class="fw-semibold display-5 lh-1 mb-3"> 
+                L&#39;égalité d&#39;identité et l&#39;égalité de valeur en Java
+                
+              </h1>
+              
+              
+
+              
+
+              
+              
+              <span class="post-meta">
+  
+
+  &nbsp;29 novembre 2016
+
+  
+  
+  
+  
+
+  
+    &nbsp;|&nbsp;<i class="bi bi-clock"></i>&nbsp;6&nbsp;minutes
+  
+
+  
+
+  
+</span>
+
+
+              
+              
+            </div>
+          </div>
+          
+        </div>
+        
+        
+      </div>
+      
+    </div>
+  </div>
+</header>
+
+
+
+    
+<div class="container" role="main">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+
+      <div class="card-image card-image-blog p-0">
+        
+        
+          
+            <img src="/img/post/egalite.jpg" alt="/img/post/egalite.jpg" class="card-img-bottom rounded img-fluid lazyload">
+          
+        
+
+
+        
+      </div>
+    </div>
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+      <article role="main" class="blog-post">
+        <p>Dans certains langages de programmation, comme Java, il n&rsquo;y a pas de méthodes ou d&rsquo;opérateurs distincts pour différencier l&rsquo;égalité d&rsquo;identité et celle de valeur des objets. Si, dans un programme classique écrit dans un langage comme Java, l&rsquo;égalité d&rsquo;identité (de l&rsquo;OID pour Object IDentifier) pourrait se faire avec l&rsquo;opérateur <code>==</code> et celle de valeur avec la méthode <code>equals</code> surchargée, il n&rsquo;en va plus de même dès qu&rsquo;il s&rsquo;agit d&rsquo;objets persistés. Et là, in fine, c&rsquo;est le drame : que compare t&rsquo;on avec la méthode <code>equals</code> ? la valeur des objets ou leur identité ?</p>
+<p>Cette question est importante car elle met en exergue une différence de sémantique qui, mal appréciée ou pas du tout appréhendée, pourrait aboutir à utiliser tantôt l&rsquo;une, tantôt l&rsquo;autre, aboutissant inévitablement à des bogues cachés, voir même, dans certaines situations d&rsquo;usage, à un plantage.</p>
+<p>Cette question est d&rsquo;autant plus pertinente en Java où la méthode <code>equals</code>, par ses propres règles de codage, peut véhiculer les deux sémantiques. Je m&rsquo;explique. Par défaut, la méthode <code>equals</code> d&rsquo;un objet en Java effectue une égalité d&rsquo;identité (qui se trouve être l&rsquo;adresse mémoire de l&rsquo;objet, comme dans les autres langages orientés objet). Nous pourrions par conséquence en déduire que la sémantique véhiculée par cette méthode est celle d&rsquo;une égalité d&rsquo;identité et donc nous y maintenir. Or, une des règles de codage en Java stipule que lorsqu&rsquo;un objet peut être comparé, la méthode <code>equals</code> doit être consistante avec la méthode <code>compareTo</code> ; c&rsquo;est-à-dire que :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span>myObject.<span style="color:#a6e22e">compareTo</span>(anotherObject) <span style="color:#f92672">==</span> 0 <span style="color:#f92672">&lt;=&gt;</span> myObject.<span style="color:#a6e22e">equals</span>(anotherObject) <span style="color:#f92672">==</span> <span style="color:#66d9ef">true</span>
+</span></span></code></pre></div><p>Or la méthode <code>compareTo</code> effectue une comparaison de valeur ce qui fait que, par extension, la méthode <code>equals</code> devient alors une égalité de valeur !</p>
+<p>A première vue, nous pourrions en déduire qu&rsquo;il n&rsquo;y a pas de sémantique bien définie avec la méthode <code>equals</code>. En fait, il n&rsquo;en est rien. Sa sémantique est bien celle d&rsquo;une égalité d&rsquo;identité et le problème ici relève plus de l&rsquo;utilisation de la comparaison entre objets. En effet, il est fréquent de rencontrer dans du code une implémentation de la méthode <code>compareTo</code> dès qu&rsquo;une comparaison entre différents objets d&rsquo;une même classe est à faire. Par exemple, dans le cas d&rsquo;un tri. Or, ceci peut n&rsquo;avoir aucun sens vis à vis du concept véhiculé par ces objets. Prenons un exemple. Imaginons que l&rsquo;on souhaite trier des événements calendaires par leur date de début. Une des solutions pourrait d&rsquo;implémenter l&rsquo;interface <code>Comparable</code> et sa méthode <code>compareTo</code> en vue de réaliser la comparaison sur les dates de début entre événements. Or ceci est une erreur conceptuelle ; on désire comparer ici des dates, pas les événements calendaires eux même. En effet, la méthode <code>compareTo</code> est une opération de comparaison de valeurs entre deux objets, autrement dit une opération de comparaison d&rsquo;états entre deux objets. Or, la date de début d&rsquo;un événement n&rsquo;est qu&rsquo;une caractéristique parmi d&rsquo;autres de son état. Qu&rsquo;en est-il de sa date de fin ? De sa récurrence ? De son intitulé ? etc. Comparer deux événements n&rsquo;a de sens que pour indiquer s&rsquo;ils sont in fine soit différents, soit égaux en valeur, et ça ce n&rsquo;est pas la sémantique de la méthode <code>compareTo</code>. Pour comparer les événements par leur date de début, on utilisera plutôt un objet de type <code>Comparator</code> qui transportera lui la sémantique de comparaison que l&rsquo;on voudra sur les événements et qui portera en fait sur une ou plusieurs de leurs propriétés.</p>
+<p>Mais alors, qu&rsquo;en est-il de l&rsquo;intérêt de l&rsquo;interface <code>Comparable</code> et de sa méthode <code>compareTo</code> ? Vous connaissez la classe <code>String</code> ? Cette classe qui représente une chaîne de caractères en Java est immutable et constante. Ceci signifie qu&rsquo;une même chaîne de caractères est représentée par une même instance et ne peut être modifiée ; nous avons ici une égalité à la fois d&rsquo;identité et de valeur. Lorsque vous comparez deux variables distinctes avec une même chaîne de caractères, en fait vous comparez derrière le même objet (les variables sont des références qui pointent ici sur la même instance). Si vous modifiez une chaîne de caractères, en fait, vous n&rsquo;obtenez qu&rsquo;une autre chaîne de caractères, donc une autre instance avec une autre valeur ; celle sur laquelle a été demandée la modification n&rsquo;a pas changé. Et par conséquent, la méthode <code>equals</code> de String, donnant une égalité à la fois d&rsquo;identité et de valeur, est consistante avec la méthode <code>compareTo</code>. C&rsquo;est dans ce contexte que cette méthode prend tout son sens : lorsque l&rsquo;identité et la valeur d&rsquo;un objet sont intrinsèquement liés, autrement dit lorsque vos objets sont immutables.</p>
+<p>En conséquence, la méthode <code>equals</code> en Java est une opération d&rsquo;égalité d&rsquo;identité et devrait le rester dans vos programmes. Si une égalité par valeur doit se faire entre deux de vos objets avec la méthode <code>equals</code>, alors soit vos objets doivent être immutables et vous pouvez surcharger la méthode <code>equals</code> en ce sens, soit vous devez définir une nouvelle méthode, comme par exemple <code>sameAs</code>.</p>
+<p>Maintenant, les choses sont un tant soit peu quelque plus délicats avec les objets persistés. En effet, ce qui est stocké dans une source de données, quelle qu&rsquo;elle soit (une source NoSQL ou un SBGDR), c&rsquo;est l&rsquo;état des objets, leur valeur, et en aucune manière les objets mêmes. (Ou alors vous disposez d&rsquo;une source de données orientée objet et, mise à part dans le monde Smalltalk, je n&rsquo;en connais aucune qui soit utilisée dans les autres écosystèmes de programmation.) Aussi, si par deux fois un même événement calendaire est demandé, le programme obtiendra, sans utilisation de caches, deux instances différentes de ce même événement et construites à partir d&rsquo;une même valeur récupérée de la source de données. La méthode <code>equals</code> retournera donc, par défaut, <code>false</code> lorsqu&rsquo;un bout de code voudra savoir s&rsquo;il s&rsquo;agit d&rsquo;un même événement. Dans ce contexte, la sémantique d&rsquo;égalité d&rsquo;identité est brisée.</p>
+<p>À la différence des objets à vie courte, les objets persistants ont une durée de vie qui va au delà du temps d&rsquo;exécution du programme, voir même ont une vie au delà d&rsquo;un processus donné. L&rsquo;identité par adresse mémoire ne suffit donc plus. C&rsquo;est là qu&rsquo;intervient l&rsquo;identité de persistance ou de stockage. En effet, cette identité assure l&rsquo;unicité de l&rsquo;objet dans la source de données et peut donc être utilisée aussi dans le programme pour marquer l&rsquo;identité des objets en lieu et place de leur adresse mémoire. Pour aller plus loin et assurer aussi son unicité au delà des sources de données, l&rsquo;idéal serait que cette identité soit une valeur unique et universelle (UUID). Ainsi, dès que vous devez manipuler des objets persistés, vous pouvez surcharger la méthode <code>equals</code> pour qu&rsquo;elle compare l&rsquo;égalité des identifiants de persistance des objets si ces derniers sont persistés, sinon leur valeur d&rsquo;adresse si l&rsquo;un d&rsquo;eux ne l&rsquo;est pas :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">boolean</span> <span style="color:#a6e22e">equals</span>(Object other) {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span> other <span style="color:#66d9ef">instanceof</span> CalendarEvent) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">false</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  CalendarEvent otherEvent <span style="color:#f92672">=</span> (CalendarEvent) other;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> (<span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">getId</span>() <span style="color:#f92672">!=</span> <span style="color:#66d9ef">null</span> <span style="color:#f92672">&amp;&amp;</span> otherEvent.<span style="color:#a6e22e">getId</span>() <span style="color:#f92672">!=</span> <span style="color:#66d9ef">null</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">getId</span>().<span style="color:#a6e22e">equals</span>(otherEvent.<span style="color:#a6e22e">getId</span>());
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span> <span style="color:#f92672">==</span> otherEvent;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>(Nous pouvons aussi s&rsquo;assurer ici que la méthode <code>getId</code> renvoie toujours une valeur sous forme de <em>Value Object</em>, soit le hash code dans le cas où l&rsquo;objet n&rsquo;est pas encore persisté, sinon l&rsquo;identifiant de persistance.)</p>
+
+      </article>
+    </div>
+  </div>
+
+  
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1">
+      <hr class="m-0"/>
+    </div>
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-2">
+      
+      <div class="blog-tags">
+        
+        <a href="http://localhost:1313/tags/programmation/">programmation</a>
+        
+        <a href="http://localhost:1313/tags/java/">Java</a>
+        
+      </div>
+      
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+      
+    </div>
+
+    
+
+    <div class="col-lg-8 offset-lg-2 col-md-12 offset-md-1 pt-4">
+      
+      <ul class="list-group list-group-horizontal" style="flex-direction: row">
+        
+        <li class="list-group-item b-0 p-0">
+
+          <a type="button" class="btn btn-dark" role="button" href="http://localhost:1313/post/egalite_id_vs_valeur/"
+            data-toggle="tooltip" data-placement="top" title="L&#39;égalité d&#39;identité et l&#39;égalité de valeur en Java">&larr;
+            Billet précédent</a>
+        </li>
+        
+
+
+        
+      </ul>
+      
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+    </div>
+  </div>
+  
+</div>
+
+<div class="">
+  
+  
+
+  
+
+</div>
+
+    
+
+
+<footer>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <ul
+          class="list-inline list-group list-group-horizontal text-center footer-links d-flex justify-content-center flex-row">
+
+          
+          
+          <li>
+            <a href="" title="RSS">
+              <span class="mx-2">
+                <i class="bi bi-rss"></i>
+              </span>
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <p class="credits copyright text-muted">
+          
+          
+          Miguel Moquillon
+          
+          
+
+          &nbsp;&bull;&nbsp;&copy;
+          
+          2012 - 2024
+          
+
+          
+          &nbsp;&bull;&nbsp;
+          <a href="http://localhost:1313/">points de vue d&#39;un codeur</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          Généré avec <a href="https://gohugo.io">Hugo</a> & <a href="https://github.com/binokochumolvarghese/lightbi-hugo">Lightbi.</a>&nbsp; Made with ❤ by <a href="https://binovarghese.com">Bino</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer><script src="http://localhost:1313/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="http://localhost:1313/js/highlight.min.js"></script>
+<script> hljs.initHighlightingOnLoad(); </script>
+<script> $(document).ready(function () { $("pre.chroma").css("padding", "0"); }); </script>
+    
+  </body>
+</html>
+

@@ -1,0 +1,40 @@
+a.my-link {
+    color: rgb(171, 99, 99);
+}
+
+nav.p-0 {
+    padding: 2rem !important;
+}
+
+nav.navbar, .nav-item .nav-link {
+    background-color: rgb(171, 99, 99);
+}
+
+nav.navbar div.container {
+    /*background-image: url('/images/coding.jpg');*/
+    background-image: url('/img/avatar.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: left;
+    padding-left: 5rem;
+}
+
+nav.navbar div.container .navbar-brand, .nav-item a.nav-link {
+    color: white;
+}
+
+li.nav-link {
+    display: none;
+}
+
+.search {
+    background-color: white;
+}
+
+.search .search-icon {
+    color: rgb(171, 99, 99);
+}
+
+a:hover .post-title {
+    color: rgb(171, 99, 99);
+}

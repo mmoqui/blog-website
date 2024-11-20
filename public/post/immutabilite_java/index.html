@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr" itemscope itemtype="http://schema.org/WebPage">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Exemple d&#39;immutabilité en Java - points de vue d&#39;un codeur</title>
+<meta name="description" content="Un exemple de comment rendre immutable les objets en Java">
+
+<meta name="author" content="Miguel Moquillon"><script type="application/ld+json">
+{
+    "@context": "http://schema.org",
+    "@type": "WebSite",
+    "name": "points de vue d\u0027un codeur",
+    
+    "url": "http:\/\/localhost:1313\/"
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "",
+  "url": "http:\/\/localhost:1313\/"
+  
+  
+  
+  
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@id": "http:\/\/localhost:1313\/",
+          "name": "home"
+        }
+    },{
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@id": "http:\/\/localhost:1313\/post\/immutabilite_java\/",
+          "name": "Exemple d\u0027immutabilité en java"
+        }
+    }]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "author": {
+    "name" : "map[name:Miguel Moquillon]"
+  },
+  "headline": "Exemple d\u0027immutabilité en Java",
+  "description" : "Un exemple de comment rendre immutable les objets en Java",
+  "inLanguage" : "fr",
+  "wordCount":  952 ,
+  "datePublished" : "2017-03-11T00:00:00",
+  "dateModified" : "2017-03-11T00:00:00",
+  "image" : "http:\/\/localhost:1313\/",
+  "keywords" : [ "Java, immutabilité, POO" ],
+  "mainEntityOfPage" : "http:\/\/localhost:1313\/post\/immutabilite_java\/",
+  "publisher" : {
+    "@type": "Organization",
+    "name" : "http:\/\/localhost:1313\/",
+    "logo" : {
+        "@type" : "ImageObject",
+        "url" : "http:\/\/localhost:1313\/",
+        "height" :  60 ,
+        "width" :  60
+    }
+  }
+}
+</script>
+
+<meta property="og:title" content="Exemple d&#39;immutabilité en Java" />
+<meta property="og:description" content="Un exemple de comment rendre immutable les objets en Java">
+<meta property="og:image" content="http://localhost:1313/img/post/Java.jpg" />
+<meta property="og:url" content="http://localhost:1313/post/immutabilite_java/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="points de vue d&#39;un codeur" />
+<link rel="apple-touch-icon" sizes="180x180" href=" http://localhost:1313/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon/favicon-16x16.png">
+
+
+<meta name="generator" content="Hugo 0.136.4">
+<link rel="alternate" href="http://localhost:1313/index.xml" type="application/rss+xml" title="points de vue d&#39;un codeur">
+<script src="http://localhost:1313/js/dark-mode.js"></script><script src="http://localhost:1313/vendor/lunr/lunr.min.js"></script><script src="http://localhost:1313/vendor/lunr/lunr.stemmer.support.js"></script>
+        <script src="http://localhost:1313/vendor/lunr/lunr.fr.js"></script><script src="http://localhost:1313/js/lunr-search.js" data-index="/search.json"></script><link rel="stylesheet" href="/style.min.css">
+<meta name="author" content="Miguel Moquillon">
+<link rel="stylesheet" href="/css/main.css">
+<script>setTheme('light');</script>
+
+
+
+
+
+ 
+
+<link href="/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+
+<script  src="http://localhost:1313/vendor/glightbox/js/glightbox.min.js"></script>
+ 
+  </head>
+  <body>
+    
+<div class="container fixed-top mw-100">
+  <div class="row justify-content-center">
+    <div class="col-sm-12 col-md-12 col-lg-10 col-xl-10">
+
+      <nav class="navbar navbar-expand-lg navbar-light fixed-top p-0">
+        <div class="container">
+
+          <a class="navbar-brand fw-bold" href="http://localhost:1313/">points de vue d&#39;un codeur</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav mb-2 mb-lg-0 align-items-baseline">
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link  active " title="Billets"
+                  href="/post/"> Billets</a>
+              </li>
+
+              
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link " title="Tags"
+                  href="/tags/"> Tags</a>
+              </li>
+
+              
+              
+              
+
+              <li class="nav-item">
+                
+                
+                
+                
+                
+
+                <a class="nav-link " title="A Propos"
+                  href="/about/"> A Propos</a>
+              </li>
+
+              
+              
+
+
+                
+            
+
+            
+              <li class="nav-item nav-link">
+                <a id="dark-mode-toggle" class="bi bi-moon-stars" role="button"></a>
+              </li>
+
+              
+              
+              <li class="nav-item search-item">
+                <form id="search" class="search" role="search">
+                  <label for="search-input" class="bi bi-search search-icon"></label>
+                  <input type="search" id="search-input" class="search-input">
+                </form>
+              </li>
+              
+            </ul>
+
+            
+            <template id="search-heading" hidden data-results-none=""
+              data-results-one=""
+              data-results-many="">
+              <div class="row">
+                <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+                  <h1 id="search-title" class="search-title"></h1>
+                </div>
+              </div>
+            </template>
+
+            <template id="search-result" hidden>
+              <div class="row">
+                <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+                  <article class="content post">
+                    <h2><a class="summary-title-link"></a></h2>
+                    <div class="post-entry"></div>
+                    <div class="read-more-section">
+                      <h6 class="text-muted link-underline">
+                        <a class="read-more-link">
+                          Voir plus
+                          <i class="bi bi-arrow-right"></i>
+                        </a>
+                      </h6>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </template>
+            
+          </div>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+</div>
+    
+
+
+
+
+
+
+
+
+
+<header class="header-section ">
+
+  <div class="intro-header no-img mt-10">
+    <div class="container">
+      <div class="row justify-content-center">
+        
+        <div class="col-sm-12 col-md-12 col-lg-8 col-xl-8">
+          
+
+          
+          <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            
+
+            <div class="post-heading">
+              
+
+              
+
+              
+              <h1 class="fw-semibold display-5 lh-1 mb-3"> 
+                Exemple d&#39;immutabilité en Java
+                
+              </h1>
+              
+              
+
+              
+
+              
+              
+              <span class="post-meta">
+  <div class="row post-meta text-muted">
+    <div class="col-sm-12 col-md-6 px-0">
+
+      
+
+  
+
+  &nbsp;11 mars 2017
+
+  
+  
+  
+  
+
+</div>
+
+<div class="col-sm-12 col-md-6 text-sm-start text-md-end px-0">
+
+  
+    &nbsp;|&nbsp;<i class="bi bi-clock"></i>&nbsp;5&nbsp;minutes
+  
+
+  
+</div>
+
+  
+</div>
+</span>
+
+
+              
+              
+            </div>
+          </div>
+          
+        </div>
+        
+        
+      </div>
+      
+    </div>
+  </div>
+</header>
+
+
+
+    
+<div class="container" role="main">
+  <div class="row">
+
+    
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 ">
+      <div class="card-image card-image-blog p-0">
+        
+        
+          
+            <img src="/img/post/Java.jpg" alt="/img/post/Java.jpg" class="card-img-bottom rounded img-fluid lazyload">
+          
+        
+
+
+        
+      </div>
+    </div>
+    
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+      <article role="main" class="blog-post">
+        <p>Dans un billet précédent sur l&rsquo;égalité d&rsquo;identité et celle de valeurs, je vous ai parlé d&rsquo;objets immutables pour lesquels l&rsquo;égalité de valeur et l&rsquo;égalité d&rsquo;identité se confondent. J&rsquo;ai souvent vu dans divers blogues sur l&rsquo;immutabilité en Java l&rsquo;utilisation du mot clé <code>final</code>. J&rsquo;ai toujours trouvé son usage pour réaliser l&rsquo;immutabilité comme absurde et surtout par trop contraignant. Pour moi, il ne sert à rien de qualifier les propriétés des objets comme des constantes étant donné que celles-ci doivent être encapsulées selon les principes de la programmation orienté objet. Non, l&rsquo;immutabilité des objets devrait au contraire se faire au niveau du comportement et surtout des mutateurs de ces objets.</p>
+<p>Pour illustrer ceci, je vous propose de reprendre l&rsquo;exemple du billet précédent avec la classe <code>CalendarEvent</code>. Dans cet exemple, les événements d&rsquo;un agenda sont représentés par les objets métiers de <code>CalendarEvent</code> :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">CalendarEvent</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">static</span> CalendarEvent <span style="color:#a6e22e">on</span>(<span style="color:#66d9ef">final</span> Period period) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">new</span> CalendarEventFactory().<span style="color:#a6e22e">makeEventOn</span>(period);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  CalendarEvent <span style="color:#a6e22e">planOn</span>(<span style="color:#66d9ef">final</span> Calendar calendar);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  CalendarEvent <span style="color:#a6e22e">withTitle</span>(String aTitle);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  CalendarEvent <span style="color:#a6e22e">withDescription</span>(String aDescription);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Le comportement de ces objets métiers est quant à lui réalisé par l&rsquo;interface suivante (qui peut être une classe abstraite) :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">CalendarEventBehaviour</span> <span style="color:#66d9ef">extends</span> CalendarEvent {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  CalendarEvent <span style="color:#a6e22e">setCalendar</span>(<span style="color:#66d9ef">final</span> Calendar calendar);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">@Override</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">default</span> CalendarEvent <span style="color:#a6e22e">planOn</span>(<span style="color:#66d9ef">final</span> Calendar calendar) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> Transaction.<span style="color:#a6e22e">perform</span>(() <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>        CalendarEventRepository.<span style="color:#a6e22e">get</span>().<span style="color:#a6e22e">put</span>(<span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">setCalendar</span>(calendar))
+</span></span><span style="display:flex;"><span>    );
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">@Override</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">default</span> CalendarEvent <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> Transaction.<span style="color:#a6e22e">perform</span>(() <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>        CalendarEventRepository.<span style="color:#a6e22e">get</span>().<span style="color:#a6e22e">put</span>(<span style="color:#66d9ef">this</span>)
+</span></span><span style="display:flex;"><span>    );
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Et la structure est donnée par la classe concrête :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">CalendarEventState</span> <span style="color:#66d9ef">implements</span> CalendarEventBehaviour, Cloneable {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> OffsetDateTime startDateTime;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> OffsetDateTime endDateTime;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">boolean</span> allDay;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> String title;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> String description;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> String location;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">private</span> Calendar calendar;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  CalendarEventState(<span style="color:#66d9ef">final</span> OffsetDateTime startDateTime, <span style="color:#66d9ef">final</span> OffsetDateTime endDateTime) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">startDateTime</span> <span style="color:#f92672">=</span> startDateTime.<span style="color:#a6e22e">withOffsetSameInstant</span>(ZoneOffset.<span style="color:#a6e22e">UTC</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">endDateTime</span> <span style="color:#f92672">=</span> endDateTime.<span style="color:#a6e22e">withOffsetSameInstant</span>(ZoneOffset.<span style="color:#a6e22e">UTC</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">allDay</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">startDateTime</span>.<span style="color:#a6e22e">isEqual</span>(
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">startDateTime</span>.<span style="color:#a6e22e">toLocalDate</span>().<span style="color:#a6e22e">atStartOfDay</span>().<span style="color:#a6e22e">atOffset</span>(ZoneOffset.<span style="color:#a6e22e">UTC</span>)) <span style="color:#f92672">&amp;&amp;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">endDateTime</span>.<span style="color:#a6e22e">isEqual</span>(<span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">endDateTime</span>.<span style="color:#a6e22e">toLocalDate</span>()
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">atStartOfDay</span>()
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">atOffset</span>(ZoneOffset.<span style="color:#a6e22e">UTC</span>));
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">@Override</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">public</span> CalendarEventState <span style="color:#a6e22e">withTitle</span>(String aTitle) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">title</span> <span style="color:#f92672">=</span> aTitle;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Voici un exemple d&rsquo;utilisation d&rsquo;un tel code :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span>CalendarEvent event <span style="color:#f92672">=</span> CalendarEvent.<span style="color:#a6e22e">on</span>(Period.<span style="color:#a6e22e">on</span>(today))
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">withTitle</span>(aTitle)
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">withDescription</span>(aDescription)
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">inLocation</span>(aLocation);
+</span></span></code></pre></div><p>Afin de rendre immutable nos objets <code>CalendarEvent</code>, une réalisation simple serait pour chaque mutateur de cloner l&rsquo;objet courant, de valoriser l&rsquo;attribut du clone et de retourner ce dernier. Or, si ceci est suffisant pour une simple modification d&rsquo;une propriété d&rsquo;un événement calendaire, ça s&rsquo;avère plutôt lourd pour initialiser l&rsquo;événement juste instancié. En effet, à chaque initialisation d&rsquo;une des propriétés de l&rsquo;événement, on clonerait celui-ci ! Une pratique courante, et typique des langages comme Java, serait d&rsquo;initialiser l&rsquo;objet à son instanciation (avec le constructeur). Or, pour un objet comportant un nombre important de propriétés, ceci peut vite devenir là aussi lourd et surtout désagréable à lire. Non, j&rsquo;ai souvent préféré l&rsquo;approche de Smalltalk dans lequel l&rsquo;initialisation de l&rsquo;objet est distincte de sa construction. C&rsquo;est ici qu&rsquo;une classe de construction (<em>builder</em> en anglais) prend tout son intérêt : elle créée un objet <code>CalendarEvent</code> et l&rsquo;initialise à la demande avant de retourner l&rsquo;objet prêt ; ceci ne peut évidemment pas se faire si les attributs de la classe <code>CalendarEventState</code> sont tous marqués <code>final</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">CalendarEventBuilder</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">static</span> CalendarEventState.<span style="color:#a6e22e">MyCalendarEventBuilder</span> <span style="color:#a6e22e">get</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">new</span> CalendarEventState.<span style="color:#a6e22e">MyCalendarEventBuilder</span>();
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  CalendarEventBuilder <span style="color:#a6e22e">withTitle</span>(String aTitle);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  CalendarEventBuilder <span style="color:#a6e22e">withDescription</span>(String aDescription);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  CalendarEventBuilder <span style="color:#a6e22e">inLocation</span>(String aLocation);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  CalendarEvent <span style="color:#a6e22e">build</span>();
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>L&rsquo;interface qui définit le constructeur propose une méthode statique pour obtenir une instance de la classe qui implémente l&rsquo;interface. Cette classe concrète est interne à la classe <code>CalendarEventState</code> :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">CalendarEventState</span> <span style="color:#66d9ef">implements</span> CalendarEventBehaviour, Cloneable {
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MyCalendarEventBuilder</span> <span style="color:#66d9ef">implements</span> CalendarEventBuilder {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> CalendarEventState event;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    MyCalendarEventBuilder() {
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    CalendarEventBuilder <span style="color:#a6e22e">between</span>(<span style="color:#66d9ef">final</span> OffsetDateTime start, <span style="color:#66d9ef">final</span> OffsetDateTime end) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">event</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> CalendarEventState(start, end);
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Override</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> CalendarEventBuilder <span style="color:#a6e22e">withTitle</span>(String aTitle) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">title</span> <span style="color:#f92672">=</span> aTitle;
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Override</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> CalendarEventBuilder <span style="color:#a6e22e">withDescription</span>(String aDescription) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">description</span> <span style="color:#f92672">=</span> aDescription;
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Override</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> CalendarEventBuilder <span style="color:#a6e22e">inLocation</span>(String aLocation) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">location</span> <span style="color:#f92672">=</span> aLocation;
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    ...
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Override</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> CalendarEvent <span style="color:#a6e22e">build</span>() {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">event</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Ce constructeur est utilisé en lieu et place de la fabrique dans <code>CalendarEvent</code> :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">CalendarEvent</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">static</span> CalendarEventBuilder <span style="color:#a6e22e">on</span>(<span style="color:#66d9ef">final</span> Period period) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> CalendarEventBuilder.<span style="color:#a6e22e">get</span>().<span style="color:#a6e22e">between</span>(period.<span style="color:#a6e22e">getStartDateTime</span>(), period.<span style="color:#a6e22e">getEndDateTime</span>());
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Ce qui donnerait à l&rsquo;utilisation :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span>CalendarEvent event <span style="color:#f92672">=</span> CalendarEvent.<span style="color:#a6e22e">on</span>(Period.<span style="color:#a6e22e">on</span>(today))
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">withTitle</span>(aTitle)
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">withDescription</span>(aDescription)
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">inLocation</span>(aLocation)
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">build</span>();
+</span></span></code></pre></div><p>Ce qui me gêne ici est la méthode <code>build()</code> pour la raison que c&rsquo;est une méthode technique utilisée avec des méthodes à connotation métier. Je n&rsquo;ai jamais vraiment été fan de ce genre de constructeur à cause de cette méthode finale. Une manière de remédier à ceci est de la remplacer par une méthode métier des événements. La méthode qui me parait la plus pertinente ici serait celle de planification. Pour ce faire, il est nécessaire de séparer la planification des événements sur un agenda de leur persistance même. Ce qui donnerait :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">CalendarEventBuilder</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  CalendarEvent <span style="color:#a6e22e">planOn</span>(<span style="color:#66d9ef">final</span> Calendar aCalendar);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>et :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">CalendarEventState</span> <span style="color:#66d9ef">implements</span> CalendarEventBehaviour, Cloneable {
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MyCalendarEventBuilder</span> <span style="color:#66d9ef">implements</span> CalendarEventBuilder {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> CalendarEventState event;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    ...
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Override</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> CalendarEvent <span style="color:#a6e22e">planOn</span>(<span style="color:#66d9ef">final</span> Calendar aCalendar) {
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">event</span>.<span style="color:#a6e22e">calendar</span> <span style="color:#f92672">=</span> aCalendar
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">event</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>La méthode de planification qui était dans <code>CalendarEvent</code> est remplacée par une méthode de sauvegarde de l&rsquo;événement.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">CalendarEvent</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  CalendarEvent <span style="color:#a6e22e">save</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">CalendarEventBehaviour</span> <span style="color:#66d9ef">extends</span> CalendarEvent {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">@Override</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">default</span> CalendarEvent <span style="color:#a6e22e">save</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> Transaction.<span style="color:#a6e22e">perform</span>(() <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>        CalendarEventRepository.<span style="color:#a6e22e">get</span>().<span style="color:#a6e22e">put</span>(<span style="color:#66d9ef">this</span>)
+</span></span><span style="display:flex;"><span>    );
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  ...
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Ce qui donne finalement :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span>CalendarEvent event <span style="color:#f92672">=</span> CalendarEvent.<span style="color:#a6e22e">on</span>(Period.<span style="color:#a6e22e">on</span>(today))
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">withTitle</span>(aTitle)
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">withDescription</span>(aDescription)
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">inLocation</span>(aLocation)
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">planOn</span>(myCalendar);
+</span></span></code></pre></div><p>ou :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Java" data-lang="Java"><span style="display:flex;"><span>CalendarEvent event <span style="color:#f92672">=</span> CalendarEvent.<span style="color:#a6e22e">on</span>(Period.<span style="color:#a6e22e">on</span>(today))
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">withTitle</span>(aTitle)
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">withDescription</span>(aDescription)
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">inLocation</span>(aLocation)
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">planOn</span>(myCalendar)
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">save</span>();
+</span></span></code></pre></div><p>C&rsquo;est tout de même plus agréable à lire.</p>
+<p>Si on prend du recul vis à vis de notre classe de construction, on pourrait dire que celle-ci ressemble plus à un brouillon d&rsquo;un événement que l&rsquo;on n&rsquo;a pas encore planifié. Brouillon que l&rsquo;on pourrait reprendre plus tard. Dans d&rsquo;autres contextes métiers, ces brouillons pourraient même servir de modèle pour créer de nouveaux objets métiers avec des modifications légères, contextuelles. Notre <code>CalendarEventBuilder</code> pourrait être renommé en <code>CalendarEventDraft</code> ; nous sommes passés d&rsquo;une classe à consonance technique à une classe métier.</p>
+
+      </article>
+    </div>
+  </div>
+
+  
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1">
+      <hr class="m-0"/>
+    </div>
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-2">
+      
+      <div class="blog-tags">
+        
+        <a href="http://localhost:1313/tags/java/">Java</a>
+        
+        <a href="http://localhost:1313/tags/immutabilit%C3%A9/">immutabilité</a>
+        
+        <a href="http://localhost:1313/tags/poo/">POO</a>
+        
+      </div>
+      
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+      
+    </div>
+
+    
+
+    <div class="col-lg-8 offset-lg-2 col-md-12 offset-md-1 pt-4">
+      
+      <ul class="list-group list-group-horizontal" style="flex-direction: row">
+        
+        <li class="list-group-item b-0 p-0">
+
+          <a type="button" class="btn btn-dark" role="button" href="http://localhost:1313/post/histoire_objets_obeses/"
+            data-toggle="tooltip" data-placement="top" title="Une histoire d&#39;objets obèses">&larr;
+            Billet précédent</a>
+        </li>
+        
+
+
+        
+        <li class="list-group-item ms-auto b-0 p-0">
+          <a type="button" class="btn btn-dark" role="button" href="http://localhost:1313/post/functor_applicative_monad/"
+            data-toggle="tooltip" data-placement="top" title="Foncteurs, Foncteurs Applicatifs et Monades">Billet suivant
+            &rarr;</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1 pt-4">
+    </div>
+  </div>
+  
+</div>
+
+<div class="">
+  
+  
+
+  
+  
+  
+  <div class="disqus-comments">
+    <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "miguel-moquillon-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+  </div>
+  
+  
+  
+
+</div>
+
+    
+
+
+<footer>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <ul
+          class="list-inline list-group list-group-horizontal text-center footer-links d-flex justify-content-center flex-row">
+
+          
+          
+          <li>
+            <a href="" title="RSS">
+              <span class="mx-2">
+                <i class="bi bi-rss"></i>
+              </span>
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <p class="credits copyright text-muted">
+          
+          
+          Miguel Moquillon
+          
+          
+
+          &nbsp;&bull;&nbsp;&copy;
+          
+          2012 - 2024
+          
+
+          
+          &nbsp;&bull;&nbsp;
+          <a href="http://localhost:1313/">points de vue d&#39;un codeur</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          Généré avec <a href="https://gohugo.io">Hugo</a> & <a href="https://github.com/binokochumolvarghese/lightbi-hugo">Lightbi.</a>&nbsp; Made with ❤ by <a href="https://binovarghese.com">Bino</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer><script src="http://localhost:1313/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script> hljs.highlightAll(); </script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre.chroma").forEach(function (element) {
+      element.style.padding = "0";
+    });
+  });
+</script>
+    
+  </body>
+</html>
+
