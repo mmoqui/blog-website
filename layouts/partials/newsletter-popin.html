@@ -1,0 +1,123 @@
+{{- /*
+  Bouton + popin d'abonnement aux nouveaux billets.
+  Fichier commun aux sites Hugo (periples, blog-website) : autonome, il embarque son propre style
+  et ne dépend pas du thème.
+
+  Configuration dans le fichier de configuration du site, section [params.newsletter] :
+    provider = "buttondown" | "listmonk"
+    buttondown_username = "..."          (Buttondown)
+    listmonk_url        = "https://..."  (listmonk : URL publique de l'instance)
+    listmonk_list_uuid  = "..."          (listmonk : UUID de la liste publique)
+    title    = "..."   (optionnel) titre de la popin
+    button   = "..."   (optionnel) texte du bouton qui ouvre la popin
+    message  = "..."   (optionnel) texte d'explication
+  Le formulaire est soumis dans un nouvel onglet (page de confirmation du service),
+  ce qui évite toute contrainte CORS ; la popin affiche alors un message de confirmation.
+*/ -}}
+{{- with site.Params.newsletter -}}
+{{- $provider := .provider | default "buttondown" -}}
+{{- $action := "" -}}
+{{- if eq $provider "listmonk" -}}
+  {{- $action = printf "%s/subscription/form" (strings.TrimSuffix "/" .listmonk_url) -}}
+{{- else -}}
+  {{- $action = printf "https://buttondown.com/api/emails/embed-subscribe/%s" .buttondown_username -}}
+{{- end -}}
+{{- $title := .title | default "Suivre les nouveaux billets" -}}
+{{- $button := .button | default "✉️ Être prévenu des nouveaux billets" -}}
+{{- $message := .message | default "En indiquant votre adresse email, vous serez notifié par mail de chaque nouvel article publié sur ce site, avec son image et son premier paragraphe." -}}
+<style>
+  .nl-cta { text-align: center; padding: 1rem 0; }
+  .nl-btn {
+    font: inherit; cursor: pointer; color: #222;
+    border: 1px solid #ccc; background: #f4f4f4; border-radius: 4px; padding: .5em 1.2em;
+  }
+  .nl-btn:hover { background: #e8e8e8; }
+  .nl-dialog {
+    width: min(32rem, calc(100vw - 2rem)); box-sizing: border-box;
+    border: none; border-radius: 8px; padding: 2rem 1.5rem 1.5rem;
+    background: #fff; color: #222; line-height: 1.5;
+    box-shadow: 0 10px 40px rgba(0,0,0,.3);
+  }
+  .nl-dialog::backdrop { background: rgba(0,0,0,.55); }
+  .nl-dialog h2 { font-size: 1.5rem; font-weight: 400; margin: 0 0 .75rem; color: #222; }
+  .nl-dialog p { margin: 0 0 1rem; }
+  .nl-dialog label { display: block; margin-bottom: .4rem; }
+  .nl-dialog input[type="email"] {
+    font: inherit; width: 100%; box-sizing: border-box; padding: .5em .7em; margin-bottom: 1em;
+    border: 1px solid #bbb; border-radius: 4px; background: #fff; color: #222;
+  }
+  .nl-dialog .nl-small { font-size: .8rem; color: #666; margin: 1rem 0 0; }
+  .nl-close {
+    position: absolute; top: .4rem; right: .6rem; font-size: 1.6rem; line-height: 1;
+    border: none; background: none; cursor: pointer; color: #777;
+  }
+</style>
+
+<div class="nl-cta">
+  <button type="button" class="nl-btn" data-newsletter-open>{{ $button }}</button>
+</div>
+
+<dialog id="newsletter-dialog" class="nl-dialog" aria-labelledby="newsletter-title">
+  <button type="button" class="nl-close" data-newsletter-close aria-label="Fermer">×</button>
+
+  <div data-newsletter-step="form">
+    <h2 id="newsletter-title">{{ $title }}</h2>
+    <p>{{ $message }}</p>
+    <form action="{{ $action }}" method="post" target="_blank" data-newsletter-form>
+      <label for="newsletter-email">Votre adresse email</label>
+      <input id="newsletter-email" type="email" name="email" required autocomplete="email"
+             placeholder="prenom.nom@exemple.fr">
+      {{- if eq $provider "listmonk" }}
+      <input type="hidden" name="l" value="{{ .listmonk_list_uuid }}">
+      <input type="hidden" name="name" value="">
+      {{- else }}
+      <input type="hidden" name="embed" value="1">
+      {{- end }}
+      <button type="submit" class="nl-btn">S'abonner</button>
+    </form>
+    <p class="nl-small">
+      Un email de confirmation vous sera envoyé. Votre adresse ne sert qu'à ces notifications ;
+      chaque email contient un lien de désinscription.
+    </p>
+  </div>
+
+  <div data-newsletter-step="done" hidden>
+    <h2>Merci !</h2>
+    <p>
+      Vérifiez votre boîte mail (et le dossier indésirables) : cliquez sur le lien de confirmation
+      pour activer votre abonnement.
+    </p>
+    <button type="button" class="nl-btn" data-newsletter-close>Fermer</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var dialog = document.getElementById('newsletter-dialog');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  var formStep = dialog.querySelector('[data-newsletter-step="form"]');
+  var doneStep = dialog.querySelector('[data-newsletter-step="done"]');
+
+  document.querySelectorAll('[data-newsletter-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      formStep.hidden = false;
+      doneStep.hidden = true;
+      dialog.showModal();
+    });
+  });
+  dialog.querySelectorAll('[data-newsletter-close]').forEach(function (btn) {
+    btn.addEventListener('click', function () { dialog.close(); });
+  });
+  // Fermeture au clic en dehors de la popin
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.querySelector('[data-newsletter-form]').addEventListener('submit', function () {
+    var form = this;
+    setTimeout(function () {
+      form.reset();
+      formStep.hidden = true;
+      doneStep.hidden = false;
+    }, 0);
+  });
+})();
+</script>
+{{- end -}}

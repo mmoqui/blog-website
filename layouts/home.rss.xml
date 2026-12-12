@@ -1,0 +1,76 @@
+{{- /*
+  Flux RSS principal, enrichi pour la notification par email (Buttondown / listmonk).
+  Chaque item contient, en HTML : l'image d'en-tête du billet + le PREMIER PARAGRAPHE
+  du billet + un lien « Lire la suite ».
+  Les légendes des photos (<figure>…</figure>) sont ignorées, pour que le premier
+  paragraphe soit bien du texte de l'article.
+
+  Fichier commun aux sites Hugo (periples, blog-website) : l'image d'en-tête est lue dans
+  le paramètre `featured_image` ou `image` du billet (ressource du billet, fichier de
+  assets/ redimensionné à 640 px, ou fichier de static/).
+*/ -}}
+{{- $mainSections := site.Params.mainSections | default (slice "post") -}}
+{{- $pages := where site.RegularPages "Section" "in" $mainSections -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 }}{{ $pages = $pages | first $limit }}{{ end -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>{{ site.Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>Les nouveaux billets de {{ site.Title }}</description>
+    <generator>Hugo</generator>
+    <language>{{ site.Language.Locale }}</language>
+    {{- with $pages }}
+    <lastBuildDate>{{ (index . 0).Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range $pages }}
+    {{- $page := . -}}
+    {{- /* Image d'en-tête */ -}}
+    {{- $image := "" -}}
+    {{- with .Params.featured_image | default .Params.image -}}
+      {{- $src := . -}}
+      {{- with $page.Resources.GetMatch $src -}}
+        {{- $image = .Permalink -}}
+      {{- else -}}
+        {{- with resources.Get $src -}}
+          {{- if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) (gt .Width 640) -}}
+            {{- $image = (.Resize "640x").Permalink -}}
+          {{- else -}}
+            {{- $image = .Permalink -}}
+          {{- end -}}
+        {{- else -}}
+          {{- $image = strings.TrimPrefix "/" $src | absURL -}}
+        {{- end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- with $page.Resources.GetMatch "*{cover,feature}*" -}}{{- $image = .Permalink -}}{{- end -}}
+    {{- end -}}
+    {{- $body := "" -}}
+    {{- if $image -}}
+      {{- $body = printf `<p><a href="%s"><img src="%s" alt="%s" style="display:block;width:100%%;max-width:640px;height:auto;border:0" /></a></p>` .Permalink $image (.Title | htmlEscape) -}}
+    {{- end -}}
+    {{- /* Premier paragraphe du billet, hors légendes de photos */ -}}
+    {{- $text := replaceRE `(?s)<figure.*?</figure>` "" .Content -}}
+    {{- $firstParagraph := index (findRE `(?s)<p>.*?</p>` $text 1) 0 | default .Summary -}}
+    {{- $body = printf `%s%s<p><a href="%s">Lire la suite…</a></p>` $body $firstParagraph .Permalink }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      {{- with .Description }}
+      <category>{{ . }}</category>
+      {{- end }}
+      {{- with $image }}
+      <media:content url="{{ . }}" medium="image" />
+      {{- end }}
+      <description>{{ $body | transform.XMLEscape | safeHTML }}</description>
+      <content:encoded>{{ printf "<![CDATA[%s]]>" $body | safeHTML }}</content:encoded>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

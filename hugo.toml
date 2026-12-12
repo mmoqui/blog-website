@@ -26,6 +26,15 @@ enableRobotsTXT = true
     rss = true
     comments = true
 
+
+[Params.newsletter]
+    # "buttondown" ou "listmonk"
+    provider = "buttondown"
+    buttondown_username = "mokil"
+    title = "Suivre le blog"
+    button = "✉️ Être prévenu des nouveaux billets"
+    message = "En indiquant votre adresse email, vous serez notifié par mail de chaque nouvel article publié sur ce blog, avec son image et son premier paragraphe."
+
 [Params.Author]
     name = 'Miguel Moquillon'
 

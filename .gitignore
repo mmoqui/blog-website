@@ -3,3 +3,4 @@ public
 @eaDir
 _gen
 .DS_Store
+scripts/publish.env
